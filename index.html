@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-piece>Mark Adrian D. Mislang | Blue Lock Portfolio</title>
+<meta data-piece name="description" content="Portfolio of Mark Adrian D. Mislang: lab tasks, learning journal, and contact.">
+<link data-piece rel="preconnect" href="https://fonts.googleapis.com">
+<link data-piece rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link data-piece href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Teko:wght@500;700&display=swap" rel="stylesheet">
+<style data-piece>
+:root{--bg:#04060d;--panel:#0b1224;--blue:#2b6bff;--cyan:#3ee0ff;--white:#f4f8ff;--muted:#8fa2c7;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font:400 1.05rem/1.6 Barlow,system-ui,sans-serif;overflow-x:hidden;
+background-image:linear-gradient(rgba(43,107,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(43,107,255,.08) 1px,transparent 1px);background-size:40px 40px}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(115deg,transparent 55%,rgba(43,107,255,.18) 55.2%,rgba(43,107,255,.05) 70%,transparent 70.2%);pointer-events:none}
+body::after{content:"";position:fixed;inset:0;background:radial-gradient(320px at var(--mx,70%) var(--my,25%),rgba(62,224,255,.14),transparent);pointer-events:none}
+h1,h2,h3{font-family:Teko,Impact,sans-serif;margin:0;line-height:1;text-transform:uppercase;letter-spacing:.02em}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+header{position:sticky;top:0;z-index:20;background:rgba(4,6,13,.92);border-bottom:2px solid var(--blue);backdrop-filter:blur(6px)}
+header .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{font:700 1.6rem Teko,sans-serif;margin-right:auto}
+nav a{color:var(--white);text-decoration:none;margin-right:16px;font-weight:600}
+nav a:hover{color:var(--cyan)}
+button,.btn{font:600 .95rem Barlow,sans-serif;color:var(--white);background:transparent;border:2px solid var(--blue);padding:7px 14px;cursor:pointer;transition:.2s;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--blue);box-shadow:0 0 18px var(--blue)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:disabled:hover{background:transparent;box-shadow:none}
+.btn.fill{background:var(--blue)}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=range]{width:80px;accent-color:var(--cyan)}
+#msg{font-size:.85rem;color:var(--muted)}
+.tick{background:var(--blue);overflow:hidden;white-space:nowrap;font:700 1.15rem Teko,sans-serif;letter-spacing:.12em;transform:skewY(-1deg);margin-top:6px;position:relative;z-index:1}
+.tick div{display:inline-block;padding:4px 0;animation:mq 26s linear infinite}
+body.editing .tick div{animation:none;transform:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hero{padding:70px 0 70px;display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+h1{font-size:clamp(3.4rem,10vw,6.6rem);font-weight:700;animation:slash .9s cubic-bezier(.2,.8,.2,1) both}
+h1 span{display:block}
+h1 .n2{color:var(--blue);text-shadow:0 0 24px rgba(43,107,255,.7)}
+.tag{font-size:1.3rem;color:var(--muted);margin:18px 0 22px;animation:fade 1s .5s both}
+@keyframes slash{from{clip-path:inset(0 100% 0 0);transform:translateX(-30px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.stage{position:relative;height:440px;border:2px solid #1c2c52;background:radial-gradient(circle at 50% 70%,rgba(43,107,255,.35),transparent 60%),var(--panel);clip-path:polygon(0 0,94% 0,100% 8%,100% 100%,6% 100%,0 92%);animation:fade 1s .6s both}
+.stage::before,.stage::after{content:"";position:absolute;width:34px;height:34px;border:3px solid var(--cyan);pointer-events:none}
+.stage::before{top:10px;left:10px;border-right:0;border-bottom:0}
+.stage::after{bottom:10px;right:10px;border-left:0;border-top:0}
+#stage{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#stage:active{cursor:grabbing}
+.wm{position:absolute;top:8px;right:18px;font:700 4.5rem Teko,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(62,224,255,.35);pointer-events:none}
+#cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:.85rem;color:var(--muted)}
+section{padding:20px 0 56px}
+section::before{content:"";display:block;height:14px;margin-bottom:34px;background:repeating-linear-gradient(115deg,var(--blue) 0 18px,transparent 18px 30px)}
+h2{font-size:3rem;margin-bottom:22px;display:flex;align-items:baseline;gap:14px}
+h2 i{font-style:normal;font-size:4.2rem;color:transparent;-webkit-text-stroke:2px var(--cyan)}
+.box{background:var(--panel);border-left:5px solid var(--blue);padding:22px}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}
+.player h3{font-size:1.8rem;margin-bottom:10px;color:var(--cyan)}
+.bar{margin:12px 0}
+.bar div{height:10px;background:#16213f;margin-top:4px}
+.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));animation:fill 1.4s .9s forwards}
+.pct{display:none;width:72px;margin-left:10px;padding:2px 6px;font:600 .9rem Barlow,sans-serif;color:var(--white);background:var(--bg);border:2px solid var(--blue)}
+body.editing .pct{display:inline-block}
+@keyframes fill{to{width:var(--w)}}
+#learn{list-style:none;padding:0;margin:0;max-width:70ch}
+#learn li{display:flex;gap:10px;align-items:center;padding:12px 16px;margin-bottom:8px;background:var(--panel);border-left:5px solid var(--cyan);transition:.2s}
+#learn li:hover{transform:translateX(10px);box-shadow:-6px 0 18px rgba(62,224,255,.3)}
+#learn span{flex:1}
+.x{display:none;padding:2px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--panel);border:2px solid #1c2c52;padding:22px;position:relative;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 88%,92% 100%,0 100%);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(62,224,255,.25),transparent);transform:skewX(-25deg);transition:left .6s;pointer-events:none}
+.card:hover{border-color:var(--cyan);box-shadow:0 10px 30px rgba(43,107,255,.45)}
+.card:hover::before{left:130%}
+.card h3{font-size:1.7rem;margin-bottom:6px}
+.card .st{color:var(--cyan);font-weight:600;margin-bottom:8px}
+.card p{margin:0 0 10px;color:var(--muted)}
+.card p,.contact span{overflow-wrap:anywhere}
+[data-multi]{white-space:pre-line}
+.contact p{margin:6px 0}
+.contact b{display:inline-block;min-width:90px;color:var(--cyan)}
+footer{padding:30px 22px 60px;text-align:center;color:var(--muted);border-top:2px solid var(--blue);position:relative;z-index:1}
+#add,.addtask,.rmtask{display:none;margin-top:8px}
+body.editing #add,body.editing .addtask,body.editing .rmtask{display:inline-block}
+.rmtask{margin-left:8px}
+body.editing [data-edit],body.editing #learn span{outline:2px dashed var(--cyan);outline-offset:3px;cursor:text}
+body.editing [data-edit]:empty::before{content:"Click here to type";color:var(--muted);opacity:.7;font-style:italic}
+body.editing .x{display:inline-block}
+@media (max-width:760px){.hero,.two{grid-template-columns:1fr}.hero{padding:40px 0}.stage{height:360px}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.bar b{width:var(--w)}}
+</style>
+</head>
+<body>
+<template data-piece id="tpl"><header>
+  <div class="wrap">
+    <span class="logo" data-edit data-key="logo">M.A.D. MISLANG</span>
+    <nav aria-label="Main"><a href="#profile" data-edit data-key="nav1">Profile</a><a href="#learning" data-edit data-key="nav2">Learning</a><a href="#midterm" data-edit data-key="nav3">Midterm</a><a href="#final" data-edit data-key="nav4">Final</a><a href="#contact" data-edit data-key="nav5">Contact</a></nav>
+    <div class="ctl">
+      <button id="edit" type="button" aria-pressed="false" hidden>Edit</button>
+      <button id="save" type="button" hidden disabled>Save</button>
+      <button id="discard" type="button" hidden>Discard</button>
+      <button id="play" type="button" aria-pressed="false">Play music</button>
+      <label class="ctl">Vol <input id="vol" type="range" min="0" max="1" step="0.05" value="0.4"></label>
+      <span id="msg" role="status"></span>
+    </div>
+  </div>
+</header>
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
+<audio id="bgm" loop preload="none" src="music/eki.mp3"></audio>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1><span class="n1" data-edit data-key="name1">Mark Adrian D.</span><span class="n2" data-edit data-key="name2">Mislang</span></h1>
+      <p class="tag" data-edit data-key="tagline">BSIT-104 | New coder. Future best developer.</p>
+      <a class="btn fill" href="#midterm" data-edit data-key="btn1">See my lab tasks</a> <a class="btn" href="#contact" data-edit data-key="btn2">Contact me</a>
+    </div>
+    <div class="stage">
+      <span class="wm" aria-hidden="true">01</span>
+      <canvas id="stage" role="img" aria-label="A 3D striker model that spins. Drag it to rotate."></canvas>
+      <div id="cap">Original striker model. Drag to spin it.</div>
+    </div>
+  </div>
+
+  <section id="profile">
+    <h2><i data-edit data-key="s1n">01</i><span data-edit data-key="s1t">Profile</span></h2>
+    <div class="two">
+      <div class="box" data-edit data-multi data-key="about">I'm Mark Adrian D. Mislang, a new developer and coder from National University. Every line of code I write brings me one step closer.</div>
+      <div class="box player">
+        <h3 data-edit data-key="p-title">Programming Stats</h3>
+        <div class="bar" data-bar="b1"><span data-edit data-key="b1">Java</span><input class="pct" type="number" min="0" max="100" value="70" aria-label="Skill level in percent"><div><b style="--w:70%"></b></div></div>
+        <div class="bar" data-bar="b2"><span data-edit data-key="b2">Problem solving</span><input class="pct" type="number" min="0" max="100" value="60" aria-label="Skill level in percent"><div><b style="--w:60%"></b></div></div>
+        <div class="bar" data-bar="b3"><span data-edit data-key="b3">Consistency</span><input class="pct" type="number" min="0" max="100" value="85" aria-label="Skill level in percent"><div><b style="--w:85%"></b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learning">
+    <h2><i data-edit data-key="s2n">02</i><span data-edit data-key="s2t">Learning</span></h2>
+    <ul id="learn"></ul>
+    <button id="add" type="button">Add a line</button>
+  </section>
+
+  <section id="midterm">
+    <h2><i data-edit data-key="s3n">03</i><span data-edit data-key="s3t">Midterm Lab Tasks</span></h2>
+    <div class="grid" id="g1"></div>
+    <button class="addtask" type="button" data-sec="m">Add midterm task</button><button class="rmtask" type="button" data-sec="m">Remove last</button>
+  </section>
+
+  <section id="final">
+    <h2><i data-edit data-key="s4n">04</i><span data-edit data-key="s4t">Final Lab Tasks</span></h2>
+    <div class="grid" id="g2"></div>
+    <button class="addtask" type="button" data-sec="f">Add final task</button><button class="rmtask" type="button" data-sec="f">Remove last</button>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2><i data-edit data-key="s5n">05</i><span data-edit data-key="s5t">Contact Me</span></h2>
+    <div class="box">
+      <p><b data-edit data-key="c-l1">Email</b> <span data-edit data-key="c-email">markadrianmislang@gmail.com</span></p>
+      <p><b data-edit data-key="c-l2">GitHub</b> <span data-edit data-link data-key="c-gh">https://github.com/markadrianmislang-dev</span></p>
+      <p><b data-edit data-key="c-l3">Other</b> <span data-edit data-key="c-other">Mark Adrian/Naru#9514</span></p>
+    </div>
+  </section>
+</main>
+<footer><span data-edit data-key="foot">© 2026 Mark Adrian D. Mislang.</span></footer>
+</template>
+<div data-piece id="app"></div>
+<script data-piece src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script data-piece type="application/json" id="data">{"v":1}</script>
+<script data-piece id="app-js">
+// ---------- Page logic: editing, saving to the site, task cards, music ----------
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var body=document.body;
+  var PREFIX='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n';
+  var SUFFIX='\n</body></html>';
+  var has=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
+
+  // Saved edits live in the page itself (the #data block) and are applied over the defaults below.
+  var D={};try{D=JSON.parse($('#data').textContent)||{}}catch(e){D={}}
+  var T=D.texts||{},BARS=D.bars||{},CNT=D.counts||{};
+  var LEARN=Array.isArray(D.learn)?D.learn:['Learning Java arrays and loops.','Practicing every day, one lab at a time.','Building my GitHub portfolio.'];
+  var dirty=false,saving=false,canWrite=false,art=null;
+
+  $('#app').appendChild($('#tpl').content.cloneNode(true));
+  var msg=$('#msg');
+  function editing(){return body.classList.contains('editing')}
+
+  // ----- text helpers -----
+  function read(el){
+    if(el.hasAttribute('data-multi'))return (el.innerText||el.textContent).replace(/\u00a0/g,' ').replace(/\n+$/,'');
+    return el.textContent.replace(/\u00a0/g,' ');
+  }
+  function linkify(el,txt){
+    var re=/https?:\/\/[^\s<>"]+/g,last=0,m;
+    while((m=re.exec(txt))){
+      if(m.index>last)el.appendChild(document.createTextNode(txt.slice(last,m.index)));
+      var a=document.createElement('a');a.href=m[0];a.textContent=m[0];a.target='_blank';a.rel='noopener';
+      el.appendChild(a);last=m.index+m[0].length;
+    }
+    if(last<txt.length)el.appendChild(document.createTextNode(txt.slice(last)));
+  }
+  function fill(el,txt){
+    el.textContent='';
+    if(el.hasAttribute('data-link')&&!editing())linkify(el,txt);else el.textContent=txt;
+  }
+  function setCE(el,on){
+    if(!on){el.removeAttribute('contenteditable');return}
+    try{el.contentEditable='plaintext-only'}catch(e){el.contentEditable='true'}
+  }
+  function syncT(){$$('[data-edit]').forEach(function(el){T[el.getAttribute('data-key')]=read(el)})}
+  function markDirty(){if(!dirty){dirty=true;updateBtns()}}
+  function updateBtns(){
+    $('#save').disabled=!dirty||saving;
+    $('#discard').hidden=!(canWrite&&dirty);
+  }
+
+  // Apply saved text over the default text of the fixed parts of the page
+  $$('[data-edit]').forEach(function(el){
+    var k=el.getAttribute('data-key'),saved=has(T,k);
+    if(el.hasAttribute('data-link'))fill(el,saved?T[k]:el.textContent);
+    else if(saved)el.textContent=T[k];
+  });
+
+  // ----- skill bars -----
+  $$('.bar').forEach(function(bar){
+    var key=bar.getAttribute('data-bar'),b=$('b',bar),inp=$('.pct',bar);
+    var v=has(BARS,key)?+BARS[key]:+inp.value;
+    v=Math.max(0,Math.min(100,isNaN(v)?0:v));
+    inp.value=v;b.style.setProperty('--w',v+'%');
+    inp.addEventListener('input',function(){b.style.setProperty('--w',Math.max(0,Math.min(100,+inp.value||0))+'%')});
+  });
+
+  // ----- ticker: repeat the saved phrase until the strip is wider than the screen -----
+  var tk=$('#tk'),TICK='NEW CODER \u25c6 FUTURE #1 \u25c6';
+  function putTick(unit,count){
+    tk.textContent='';
+    for(var i=0;i<count;i++){
+      var s=document.createElement('span');s.textContent=unit;
+      if(i===0){s.setAttribute('data-edit','');s.setAttribute('data-key','tick')}
+      tk.appendChild(s);tk.appendChild(document.createTextNode(' '));
+    }
+  }
+  function buildTick(){
+    if(editing())return;
+    var first=tk.firstChild,unit=(first&&first.nodeType===1)?first.textContent:(has(T,'tick')?T.tick:TICK);
+    putTick(unit,2);
+    var w=tk.scrollWidth/2,need=2;
+    if(w>20)need=Math.min(120,2*Math.ceil(Math.max(window.innerWidth,1280)*1.5/w));
+    putTick(unit,need);
+    tk.style.animationDuration=Math.max(14,Math.round((w*need/2)/40))+'s';
+  }
+  buildTick();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(buildTick);
+
+  // ----- learning list -----
+  function draw(){
+    var ul=$('#learn');ul.textContent='';
+    LEARN.forEach(function(t,i){
+      var li=document.createElement('li'),s=document.createElement('span'),x=document.createElement('button');
+      s.setAttribute('data-ln','');s.textContent=t;if(editing())setCE(s,true);
+      s.addEventListener('input',function(){LEARN[i]=s.textContent.replace(/\u00a0/g,' ')});
+      x.type='button';x.className='x';x.textContent='Delete';x.setAttribute('aria-label','Delete line '+(i+1));
+      x.onclick=function(){LEARN.splice(i,1);markDirty();draw()};
+      li.appendChild(s);li.appendChild(x);ul.appendChild(li);
+    });
+  }
+  draw();
+  $('#add').onclick=function(){LEARN.push('New learning line');markDirty();draw()};
+
+  // ----- lab task cards: m = midterm, f = final -----
+  var USER='https://github.com/markadrianmislang-dev';
+  var REPO='https://github.com/markadrianmislang-dev/Landing-page/blob/main/Midterm%20Lab%20Task/Midterm%20Lab%20Task%201/';
+  var SRC='https://github.com/markadrianmislang-dev/Landing-page/tree/main/Midterm%20Lab%20Task/Midterm%20Lab%20Task%201';
+  var CFG={m:['#g1','Midterm Lab Task'],f:['#g2','Final Lab Task']};
+  var CARD={
+    m1:{t:'Midterm Lab Task 1 - Matrix',s:'Status: Completed',
+      d:'A Java program that fills a 3x3 array and shows its row, column, and diagonal sums. I learned how to use 2D arrays, nested loops, and printf formatting.',
+      l:'User: '+USER+'\nRepo: '+REPO+'Matrix.java'},
+    m2:{t:'Midterm Lab Task 2 - Student Grade System',s:'Status: Completed',
+      d:'A Java program that records a student\u2019s grades, computes the result, and displays the final grade.',
+      l:'User: '+USER+'\nRepo: '+REPO+'StudentGradeSystem'},
+    m3:{t:'Midterm Lab Task 3 -',s:'Status: Unknown',d:'',l:'User: '+USER},
+    f1:{t:'Final Lab Task 1',s:'Status: Unknown',d:'',l:'User: '+USER},
+    f2:{t:'Final Lab Task 2',s:'Status: Unknown',d:'',l:'User: '+USER},
+    f3:{t:'Final Lab Task 3 -',s:'Status: Unknown',d:'',l:'User: '+USER}
+  };
+  function dflt(p,i,f){
+    var c=CARD[p+i];if(c)return c[f];
+    return {t:CFG[p][1]+' '+i+' Title',s:'Status: placeholder',d:'Describe what this lab task does and what you learned.',l:'Link: github.com/YOUR-USERNAME/YOUR-REPO'}[f];
+  }
+  function count(p){var c=parseInt(CNT[p],10);return c>0?c:3}
+  function field(tag,cls,key,txt,flags){
+    var e=document.createElement(tag);
+    if(cls)e.className=cls;
+    e.setAttribute('data-edit','');e.setAttribute('data-key',key);
+    if(flags.indexOf('m')>-1)e.setAttribute('data-multi','');
+    if(flags.indexOf('l')>-1)e.setAttribute('data-link','');
+    fill(e,txt);if(editing())setCE(e,true);
+    return e;
+  }
+  function render(p){
+    var g=$(CFG[p][0]),n=count(p);g.textContent='';
+    for(var i=1;i<=n;i++){
+      var k=p+i,art=document.createElement('article');art.className='card';
+      var v=function(f){return has(T,k+f)?T[k+f]:dflt(p,i,f)};
+      art.appendChild(field('h3','',k+'t',v('t'),''));
+      art.appendChild(field('div','st',k+'s',v('s'),''));
+      art.appendChild(field('p','',k+'d',v('d'),'m'));
+      art.appendChild(field('p','',k+'l',v('l'),'ml'));
+      if(k==='m1'){var a=document.createElement('a');a.className='btn';a.href=SRC;a.target='_blank';a.rel='noopener';a.textContent='View source code';art.appendChild(a)}
+      g.appendChild(art);
+    }
+  }
+  render('m');render('f');
+  $$('.addtask').forEach(function(b){
+    b.onclick=function(){var p=b.getAttribute('data-sec');syncT();CNT[p]=count(p)+1;render(p);markDirty()};
+  });
+  $$('.rmtask').forEach(function(b){
+    b.onclick=function(){
+      var p=b.getAttribute('data-sec'),n=count(p);
+      if(n<=1)return;
+      if(!b.armed){b.armed=true;b.textContent='Click again to remove';setTimeout(function(){b.armed=false;b.textContent='Remove last'},3000);return}
+      b.armed=false;b.textContent='Remove last';
+      syncT();['t','s','d','l'].forEach(function(x){delete T[p+n+x]});
+      CNT[p]=n-1;render(p);markDirty();
+    };
+  });
+
+  // 3D tilt on cards
+  if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    $$('.grid').forEach(function(g){
+      g.addEventListener('pointermove',function(e){
+        if(editing())return;
+        var c=e.target.closest('.card');if(!c)return;var r=c.getBoundingClientRect();
+        c.style.transform='perspective(700px) rotateY('+(((e.clientX-r.left)/r.width-.5)*12)+'deg) rotateX('+(-((e.clientY-r.top)/r.height-.5)*12)+'deg) translateY(-6px)';
+      });
+      g.addEventListener('pointerout',function(e){var c=e.target.closest('.card');if(c)c.style.transform=''});
+    });
+  }
+  window.addEventListener('pointermove',function(e){body.style.setProperty('--mx',e.clientX+'px');body.style.setProperty('--my',e.clientY+'px')});
+
+  // ----- edit mode -----
+  function setEdit(on){
+    if(on===editing())return;
+    body.classList.toggle('editing',on);
+    $$('[data-edit]').forEach(function(el){
+      if(el.hasAttribute('data-link')){var t=read(el);fill(el,t)}
+      setCE(el,on);
+    });
+    $$('#learn span').forEach(function(s){setCE(s,on)});
+    var eb=$('#edit');eb.textContent=on?'Done editing':'Edit';eb.setAttribute('aria-pressed',on?'true':'false');
+    $('.tick').setAttribute('aria-hidden',on?'false':'true');
+    if(!on)buildTick();
+    msg.textContent=on?'Click any text to change it, then press Save.':'';
+  }
+  $('#edit').onclick=function(){setEdit(!editing())};
+  $('#discard').onclick=function(){location.reload()};
+
+  document.addEventListener('input',function(e){
+    if(!editing())return;
+    var t=e.target;if(!t||t.id==='vol')return;
+    if(t.getAttribute&&t.getAttribute('data-key')==='tick'){
+      $$('#tk span').slice(1).forEach(function(s){s.textContent=t.textContent});
+    }
+    markDirty();
+  });
+  document.addEventListener('keydown',function(e){
+    if(!editing()||e.key!=='Enter')return;
+    var el=e.target.closest&&e.target.closest('[data-edit],[data-ln]');
+    if(el&&!el.hasAttribute('data-multi'))e.preventDefault();
+  });
+  document.addEventListener('click',function(e){
+    if(!editing())return;
+    var a=e.target.closest&&e.target.closest('a[data-edit]');
+    if(a)e.preventDefault();
+  },true);
+
+  // ----- save: the whole page is republished with the edits inside it -----
+  function collect(){
+    var texts={},bars={};
+    $$('[data-edit]').forEach(function(el){texts[el.getAttribute('data-key')]=read(el)});
+    $$('.bar').forEach(function(bar){bars[bar.getAttribute('data-bar')]=Math.max(0,Math.min(100,+$('.pct',bar).value||0))});
+    return {v:1,texts:texts,bars:bars,learn:LEARN.slice(),counts:{m:$$('#g1 .card').length,f:$$('#g2 .card').length}};
+  }
+  function buildDoc(d){
+    var out=[];
+    $$('[data-piece]').forEach(function(el){
+      if(el.id==='app')out.push('<div data-piece id="app"></div>');
+      else if(el.id==='data')out.push('<script data-piece type="application/json" id="data">'+JSON.stringify(d).replace(/</g,'\\u003c')+'<\/script>');
+      else out.push(el.outerHTML);
+    });
+    return PREFIX+out.join('\n')+SUFFIX;
+  }
+  $('#save').onclick=function(){
+    if(!art||saving||!dirty)return;
+    var doc;
+    try{doc=buildDoc(collect())}catch(e){msg.textContent='Could not prepare the page for saving.';return}
+    saving=true;updateBtns();msg.textContent='Saving\u2026';
+    try{sessionStorage.setItem('bl:saved','1')}catch(e){}
+    art.publish(doc).then(function(){msg.textContent='Saved. Reloading\u2026'}).catch(function(err){
+      try{sessionStorage.removeItem('bl:saved')}catch(e){}
+      saving=false;updateBtns();
+      var c=err&&err.code;
+      msg.textContent=c==='conflict'?'A newer version was saved. Reloading\u2026'
+        :(c==='not_writer'||c==='not_granted'||c==='consent_required')?'You can view this page but not save changes.'
+        :c==='too_large'?'The page is too large to save.'
+        :c==='rate_limited'?'Saving too fast. Wait a moment and try again.'
+        :'Could not save. Try again.';
+    });
+  };
+  try{if(sessionStorage.getItem('bl:saved')){sessionStorage.removeItem('bl:saved');msg.textContent='Saved.';setTimeout(function(){if(msg.textContent==='Saved.')msg.textContent=''},4000)}}catch(e){}
+
+  // Edit and Save only appear for people who can publish this page (the owner and editors)
+  if(window.claude&&window.claude.use){
+    Promise.all([window.claude.use('artifact'),window.claude.use('user')]).then(function(r){
+      art=r[0];if(!art)return;
+      var u=r[1];
+      return (u&&u.canEdit?u.canEdit():Promise.resolve(true)).then(function(ok){
+        if(!ok)return;
+        canWrite=true;$('#edit').hidden=false;$('#save').hidden=false;updateBtns();
+      });
+    }).catch(function(){});
+  }
+
+  // ----- music: loops forever -----
+  var a=$('#bgm'),pb=$('#play');
+  a.loop=true;a.volume=0.4;
+  $('#vol').oninput=function(){a.volume=this.value};
+  a.addEventListener('error',function(){if(a.getAttribute('src'))msg.textContent='The music could not be loaded.'});
+  pb.onclick=function(){
+    if(a.paused){
+      a.play().then(function(){pb.textContent='Pause music';pb.setAttribute('aria-pressed','true');if(!editing())msg.textContent=''})
+       .catch(function(){msg.textContent='The music could not be played.'});
+    }else{a.pause();pb.textContent='Play music';pb.setAttribute('aria-pressed','false')}
+  };
+})();
+</script>
+<script data-piece id="s3d">
+// ---------- 3D spinning striker (original low-poly model built from shapes) ----------
+(function(){
+  var cv=document.getElementById('stage'),cap=document.getElementById('cap');
+  if(typeof THREE==='undefined'){cap.textContent='3D could not load. Check your internet connection.';return}
+  var R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cap.textContent='3D is not supported on this device.';return}
+  R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,50);
+  C.position.set(0,1.9,7.4);C.lookAt(0,1.4,0);
+  S.add(new THREE.AmbientLight(0x9fb4ff,.8));
+  var L=new THREE.DirectionalLight(0xffffff,1);L.position.set(3,6,5);S.add(L);
+  var B=new THREE.PointLight(0x2b6bff,1.8,20);B.position.set(-4,2,3);S.add(B);
+  function M(c){return new THREE.MeshStandardMaterial({color:c,roughness:.6,flatShading:true})}
+  var blue=M(0x2b6bff),skin=M(0xf1c9a5),dark=M(0x0b1224),hair=M(0x0a0f1c),cyan=M(0x3ee0ff),white=M(0xf4f8ff);
+  var G=new THREE.Group();S.add(G);
+  function add(geo,mat,x,y,z,rz){var m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);if(rz)m.rotation.z=rz;G.add(m);return m}
+  add(new THREE.SphereGeometry(.42,20,16),skin,0,2.75,0);
+  add(new THREE.SphereGeometry(.47,20,12,0,Math.PI*2,0,Math.PI/1.9),hair,0,2.8,-.03);
+  add(new THREE.CylinderGeometry(.5,.4,1.15,12),blue,0,1.95,0);
+  add(new THREE.BoxGeometry(.7,.1,.02),cyan,0,2.2,.46);
+  add(new THREE.CylinderGeometry(.42,.45,.5,12),dark,0,1.2,0);
+  [-1,1].forEach(function(s){
+    add(new THREE.CylinderGeometry(.17,.14,.5,10),skin,s*.2,.8,0);
+    add(new THREE.CylinderGeometry(.14,.12,.6,10),white,s*.2,.35,0);
+    add(new THREE.BoxGeometry(.3,.16,.55),cyan,s*.2,.02,.1);
+    add(new THREE.CylinderGeometry(.1,.08,.9,10),skin,s*.7,1.8,0,s*.25);
+    add(new THREE.CylinderGeometry(.14,.14,.35,10),blue,s*.64,2.25,0,s*.25);
+  });
+  var ball=add(new THREE.IcosahedronGeometry(.38,1),white,1.4,.5,.4);
+  ball.add(new THREE.Mesh(new THREE.IcosahedronGeometry(.4,1),new THREE.MeshBasicMaterial({color:0x3ee0ff,wireframe:true})));
+  var ring=new THREE.Mesh(new THREE.RingGeometry(1.7,1.85,48),new THREE.MeshBasicMaterial({color:0x3ee0ff,side:THREE.DoubleSide}));
+  ring.rotation.x=-Math.PI/2;ring.position.y=-.1;S.add(ring);
+  function fit(){var w=cv.parentElement.clientWidth,h=cv.parentElement.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+  fit();window.addEventListener('resize',fit);
+  var drag=false,lx=0,t=0,reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',function(e){if(drag){G.rotation.y+=(e.clientX-lx)*.012;lx=e.clientX}});
+  ['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){drag=false})});
+  (function loop(){
+    requestAnimationFrame(loop);t+=.016;
+    if(!drag&&!reduce)G.rotation.y+=.012;
+    ball.position.y=.5+Math.abs(Math.sin(t*2.2))*.5;ball.rotation.x+=.03;
+    ring.rotation.z-=.01;R.render(S,C);
+  })();
+})();
+</script>
+</body>
+</html>
