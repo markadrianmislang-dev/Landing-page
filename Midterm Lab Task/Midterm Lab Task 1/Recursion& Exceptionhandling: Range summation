@@ -1,0 +1,52 @@
+package com.mycompany.recursionprogram;
+
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class RecursionProgram {
+
+    // Recursive method to add all numbers from start to end
+    public static int addRangeOfNumbers(int start, int end) {
+        // Base case: stop when start reaches end
+        if (start == end) {
+            return start;
+        }
+
+        // Recursive call: add start, then move to start + 1
+        return start + addRangeOfNumbers(start + 1, end);
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        try {
+            System.out.print("Enter Start Number : ");
+            int start = input.nextInt();
+
+            System.out.print("Enter Ending Number: ");
+            int end = input.nextInt();
+
+            // Allow numbers up to 2 digits (-99 to 99) so 2 and 3 still work
+            if (start < -99 || start > 99 || end < -99 || end > 99) {
+                throw new IllegalArgumentException("Only up to 2-digit numbers are allowed!");
+            }
+
+            // Prevent infinite recursion if start is bigger than end
+            if (start > end) {
+                throw new IllegalArgumentException("Start number must be less than or equal to Ending number!");
+            }
+
+            int sum = addRangeOfNumbers(start, end);
+            System.out.println("The sum of the numbers between " + start + " and " + end + " is: " + sum);
+
+        } catch (InputMismatchException e) {
+            System.out.println("Error: Please enter valid whole numbers only.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Error: Something went wrong.");
+        } finally {
+            input.close();
+        }
+    }
+}
