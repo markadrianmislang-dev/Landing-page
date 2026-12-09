@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-piece>Mark Adrian D. Mislang | Blue Lock Portfolio</title>
+<meta data-piece name="description" content="Portfolio of Mark Adrian D. Mislang: lab tasks, learning journal, and contact.">
+<link data-piece rel="preconnect" href="https://fonts.googleapis.com">
+<link data-piece rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link data-piece href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Teko:wght@500;700&display=swap" rel="stylesheet">
+<style data-piece>
+:root{--bg:#04060d;--panel:#0b1224;--blue:#2b6bff;--cyan:#3ee0ff;--white:#f4f8ff;--muted:#8fa2c7;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font:400 1.05rem/1.6 Barlow,system-ui,sans-serif;overflow-x:hidden;
+background-image:linear-gradient(rgba(43,107,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(43,107,255,.08) 1px,transparent 1px);background-size:40px 40px}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(115deg,transparent 55%,rgba(43,107,255,.18) 55.2%,rgba(43,107,255,.05) 70%,transparent 70.2%);pointer-events:none}
+body::after{content:"";position:fixed;inset:0;background:radial-gradient(320px at var(--mx,70%) var(--my,25%),rgba(62,224,255,.14),transparent);pointer-events:none}
+h1,h2,h3{font-family:Teko,Impact,sans-serif;margin:0;line-height:1;text-transform:uppercase;letter-spacing:.02em}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+header{position:sticky;top:0;z-index:20;background:rgba(4,6,13,.92);border-bottom:2px solid var(--blue);backdrop-filter:blur(6px)}
+header .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{font:700 1.6rem Teko,sans-serif;margin-right:auto}
+nav a{color:var(--white);text-decoration:none;margin-right:16px;font-weight:600}
+nav a:hover{color:var(--cyan)}
+button,.btn{font:600 .95rem Barlow,sans-serif;color:var(--white);background:transparent;border:2px solid var(--blue);padding:7px 14px;cursor:pointer;transition:.2s;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--blue);box-shadow:0 0 18px var(--blue)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:disabled:hover{background:transparent;box-shadow:none}
+.btn.fill{background:var(--blue)}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=range]{width:80px;accent-color:var(--cyan)}
+#msg{font-size:.85rem;color:var(--muted)}
+.tick{background:var(--blue);overflow:hidden;white-space:nowrap;font:700 1.15rem Teko,sans-serif;letter-spacing:.12em;transform:skewY(-1deg);margin-top:6px;position:relative;z-index:1}
+.tick div{display:inline-block;padding:4px 0;animation:mq 26s linear infinite}
+body.editing .tick div{animation:none;transform:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hero{padding:70px 0 70px;display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+h1{font-size:clamp(3.4rem,10vw,6.6rem);font-weight:700;animation:slash .9s cubic-bezier(.2,.8,.2,1) both}
+h1 span{display:block}
+h1 .n2{color:var(--blue);text-shadow:0 0 24px rgba(43,107,255,.7)}
+.tag{font-size:1.3rem;color:var(--muted);margin:18px 0 22px;animation:fade 1s .5s both}
+@keyframes slash{from{clip-path:inset(0 100% 0 0);transform:translateX(-30px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.stage{position:relative;height:440px;border:2px solid #1c2c52;background:radial-gradient(circle at 50% 70%,rgba(43,107,255,.35),transparent 60%),var(--panel);clip-path:polygon(0 0,94% 0,100% 8%,100% 100%,6% 100%,0 92%);animation:fade 1s .6s both}
+.stage::before,.stage::after{content:"";position:absolute;width:34px;height:34px;border:3px solid var(--cyan);pointer-events:none}
+.stage::before{top:10px;left:10px;border-right:0;border-bottom:0}
+.stage::after{bottom:10px;right:10px;border-left:0;border-top:0}
+#stage{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#stage:active{cursor:grabbing}
+.wm{position:absolute;top:8px;right:18px;font:700 4.5rem Teko,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(62,224,255,.35);pointer-events:none}
+#cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:.85rem;color:var(--muted)}
+section{padding:20px 0 56px}
+section::before{content:"";display:block;height:14px;margin-bottom:34px;background:repeating-linear-gradient(115deg,var(--blue) 0 18px,transparent 18px 30px)}
+h2{font-size:3rem;margin-bottom:22px;display:flex;align-items:baseline;gap:14px}
+h2 i{font-style:normal;font-size:4.2rem;color:transparent;-webkit-text-stroke:2px var(--cyan)}
+.box{background:var(--panel);border-left:5px solid var(--blue);padding:22px}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}
+.player h3{font-size:1.8rem;margin-bottom:10px;color:var(--cyan)}
+.bar{margin:12px 0}
+.bar div{height:10px;background:#16213f;margin-top:4px}
+.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));animation:fill 1.4s .9s forwards}
+.pct{display:none;width:72px;margin-left:10px;padding:2px 6px;font:600 .9rem Barlow,sans-serif;color:var(--white);background:var(--bg);border:2px solid var(--blue)}
+body.editing .pct{display:inline-block}
+@keyframes fill{to{width:var(--w)}}
+#learn{list-style:none;padding:0;margin:0;max-width:70ch}
+#learn li{display:flex;gap:10px;align-items:center;padding:12px 16px;margin-bottom:8px;background:var(--panel);border-left:5px solid var(--cyan);transition:.2s}
+#learn li:hover{transform:translateX(10px);box-shadow:-6px 0 18px rgba(62,224,255,.3)}
+#learn span{flex:1}
+.x{display:none;padding:2px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--panel);border:2px solid #1c2c52;padding:22px;position:relative;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 88%,92% 100%,0 100%);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(62,224,255,.25),transparent);transform:skewX(-25deg);transition:left .6s;pointer-events:none}
+.card:hover{border-color:var(--cyan);box-shadow:0 10px 30px rgba(43,107,255,.45)}
+.card:hover::before{left:130%}
+.card h3{font-size:1.7rem;margin-bottom:6px}
+.card .st{color:var(--cyan);font-weight:600;margin-bottom:8px}
+.card p{margin:0 0 10px;color:var(--muted)}
+.card p,.contact span{overflow-wrap:anywhere}
+[data-multi]{white-space:pre-line}
+.contact p{margin:6px 0}
+.contact b{display:inline-block;min-width:90px;color:var(--cyan)}
+footer{padding:30px 22px 60px;text-align:center;color:var(--muted);border-top:2px solid var(--blue);position:relative;z-index:1}
+#add,.addtask,.rmtask{display:none;margin-top:8px}
+body.editing #add,body.editing .addtask,body.editing .rmtask{display:inline-block}
+.rmtask{margin-left:8px}
+body.editing [data-edit],body.editing #learn span{outline:2px dashed var(--cyan);outline-offset:3px;cursor:text}
+body.editing [data-edit]:empty::before{content:"Click here to type";color:var(--muted);opacity:.7;font-style:italic}
+body.editing .x{display:inline-block}
+@media (max-width:760px){.hero,.two{grid-template-columns:1fr}.hero{padding:40px 0}.stage{height:360px}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.bar b{width:var(--w)}}
+</style>
+<style data-piece id="gate-css">
+/* ---- Midterm Task 4 sits to the right of Task 3 on wide screens ---- */
+#midterm .card .btn{margin:0 8px 8px 0}
+@media (min-width:1040px){#g1{grid-template-columns:repeat(4,1fr)}}
+
+/* ---- Documentation / source-code viewer ---- */
+html.vw-open{overflow:hidden}
+.vw{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(2,4,10,.88);backdrop-filter:blur(4px)}
+.vp{width:min(900px,100%);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--blue);border-left-width:5px;box-shadow:0 0 40px rgba(43,107,255,.45)}
+.vh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:16px 18px;border-bottom:2px solid #1c2c52}
+.vk{color:var(--cyan);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem}
+.vh h3{font-size:1.7rem;margin-top:2px;line-height:1.05}
+.vb{padding:18px;overflow:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0}
+.vb h4{font:700 1.5rem Teko,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--cyan);margin:24px 0 8px;border-left:4px solid var(--blue);padding-left:10px;line-height:1.1}
+.vb h4:first-child{margin-top:0}
+.vb p{margin:0 0 10px;color:#dbe6ff}
+.vb ol,.vb ul{margin:0 0 10px;padding-left:22px;color:#dbe6ff}
+.vb li{margin:4px 0}
+.vb code{font:.9em ui-monospace,Menlo,Consolas,monospace;color:#7fe9ff}
+.vb pre{margin:8px 0 12px;padding:14px;background:#050a18;border:1px solid #1c2c52;overflow:auto;font:.85rem/1.5 ui-monospace,Menlo,Consolas,monospace;color:#cfe4ff;white-space:pre;tab-size:4;-webkit-overflow-scrolling:touch}
+.vb .note{color:var(--muted);font-size:.92rem;border-left:3px solid var(--cyan);padding-left:10px}
+.vb .who{color:var(--muted);margin-bottom:14px}
+.vf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 18px;border-top:2px solid #1c2c52}
+.vf small{color:var(--muted);flex-basis:100%}
+@media (max-width:760px){.vh h3{font-size:1.4rem}.vp{max-height:calc(100dvh - 20px)}.vw{padding:10px}}
+
+/* ---- Blue Lock gate intro ---- */
+#gate{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;overflow:hidden;background:#05070d;transition:opacity .5s ease .8s}
+html.gate-show #gate{display:flex}
+html.gate-on{overflow:hidden}
+html.gate-on body>:not(#gate) *,
+html.gate-on body>:not(#gate) *::before,
+html.gate-on body>:not(#gate) *::after{animation-play-state:paused!important}
+#gate.open{opacity:0;pointer-events:none}
+.gd{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1.1s cubic-bezier(.77,0,.18,1);
+background:
+ radial-gradient(circle,rgba(143,162,199,.55) 0 2px,transparent 3px) 0 0/120px 120px,
+ repeating-linear-gradient(60deg,rgba(143,162,199,.07) 0 1px,transparent 1px 44px),
+ repeating-linear-gradient(-60deg,rgba(143,162,199,.07) 0 1px,transparent 1px 44px),
+ linear-gradient(160deg,#2b3242,#171c29 55%,#0d1119)}
+.gd.l{left:0;border-right:3px solid #1c2c52;box-shadow:inset -18px 0 36px -12px rgba(62,224,255,.35)}
+.gd.r{right:0;border-left:3px solid #1c2c52;box-shadow:inset 18px 0 36px -12px rgba(62,224,255,.35)}
+#gate.open .gd.l{transform:translateX(-102%)}
+#gate.open .gd.r{transform:translateX(102%)}
+.seam{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:linear-gradient(var(--cyan),var(--blue));box-shadow:0 0 22px var(--cyan);transition:opacity .3s}
+#gate.open .seam{opacity:0}
+.gc{position:relative;z-index:2;text-align:center;padding:34px 46px 40px;background:rgba(4,6,13,.82);border:2px solid var(--blue);max-width:92vw;transition:opacity .35s,transform .6s}
+#gate.open .gc{opacity:0;transform:scale(1.08)}
+.gk{margin:0 0 6px;color:var(--cyan);font-weight:600;letter-spacing:.3em;text-transform:uppercase;font-size:.85rem}
+.gt{font:700 clamp(2.4rem,9vw,4.4rem)/1 Teko,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:0 0 6px}
+.gs{margin:0 0 26px;color:var(--muted)}
+.eb{display:inline-block;animation:gFloat 3s ease-in-out infinite,gGlow 2s ease-in-out infinite}
+#enter{font:700 2rem Teko,Impact,sans-serif;letter-spacing:.3em;padding:8px 44px 8px 52px;color:var(--white);background:var(--blue);border:0;clip-path:polygon(10% 0,100% 0,90% 100%,0 100%)}
+#enter:hover,#enter:focus-visible{background:var(--cyan);color:#04060d;box-shadow:none;outline:none}
+@keyframes gFloat{50%{transform:translateY(-6px)}}
+@keyframes gGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(62,224,255,.45))}50%{filter:drop-shadow(0 0 16px rgba(62,224,255,.95))}}
+@media (max-width:760px){.gc{padding:26px 22px 30px}}
+</style>
+</head>
+<body>
+<div data-piece id="gate" role="dialog" aria-modal="true" aria-label="Portfolio entrance">
+  <div class="gd l"></div>
+  <div class="gd r"></div>
+  <div class="seam"></div>
+  <div class="gc">
+    <p class="gk">Blue Lock Portfolio</p>
+    <div class="gt">Mark Adrian D. Mislang</div>
+    <p class="gs">New coder. Future best developer.</p>
+    <span class="eb"><button id="enter" type="button">ENTER</button></span>
+  </div>
+</div>
+<script data-piece id="gate-boot">
+/* Shows the gate (and pauses the page animations behind it) unless the page was just reloaded after Save. */
+(function(){
+  try{if(sessionStorage.getItem('bl:saved'))return}catch(e){}
+  var h=document.documentElement;h.classList.add('gate-show','gate-on');
+})();
+</script>
+<template data-piece id="tpl"><header>
+  <div class="wrap">
+    <span class="logo" data-edit data-key="logo">M.A.D. MISLANG</span>
+    <nav aria-label="Main"><a href="#profile" data-edit data-key="nav1">Profile</a><a href="#learning" data-edit data-key="nav2">Learning</a><a href="#midterm" data-edit data-key="nav3">Midterm</a><a href="#final" data-edit data-key="nav4">Final</a><a href="#contact" data-edit data-key="nav5">Contact</a></nav>
+    <div class="ctl">
+      <button id="edit" type="button" aria-pressed="false" hidden>Edit</button>
+      <button id="save" type="button" hidden disabled>Save</button>
+      <button id="discard" type="button" hidden>Discard</button>
+      <button id="play" type="button" aria-pressed="false">Play music</button>
+      <label class="ctl">Vol <input id="vol" type="range" min="0" max="1" step="0.05" value="0.4"></label>
+      <span id="msg" role="status"></span>
+    </div>
+  </div>
+</header>
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
+<audio id="bgm" loop preload="none" src="music/eki.mp3"></audio>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1><span class="n1" data-edit data-key="name1">Mark Adrian D.</span><span class="n2" data-edit data-key="name2">Mislang</span></h1>
+      <p class="tag" data-edit data-key="tagline">BSIT-104 | New coder. Future best developer.</p>
+      <a class="btn fill" href="#midterm" data-edit data-key="btn1">See my lab tasks</a> <a class="btn" href="#contact" data-edit data-key="btn2">Contact me</a>
+    </div>
+    <div class="stage">
+      <span class="wm" aria-hidden="true">01</span>
+      <canvas id="stage" role="img" aria-label="A 3D striker model that spins. Drag it to rotate."></canvas>
+      <div id="cap">Original striker model. Drag to spin it.</div>
+    </div>
+  </div>
+
+  <section id="profile">
+    <h2><i data-edit data-key="s1n">01</i><span data-edit data-key="s1t">Profile</span></h2>
+    <div class="two">
+      <div class="box" data-edit data-multi data-key="about">I'm Mark Adrian D. Mislang, a new developer and coder from National University. Every line of code I write brings me one step closer.</div>
+      <div class="box player">
+        <h3 data-edit data-key="p-title">Programming Stats</h3>
+        <div class="bar" data-bar="b1"><span data-edit data-key="b1">Java</span><input class="pct" type="number" min="0" max="100" value="70" aria-label="Skill level in percent"><div><b style="--w:70%"></b></div></div>
+        <div class="bar" data-bar="b2"><span data-edit data-key="b2">Problem solving</span><input class="pct" type="number" min="0" max="100" value="60" aria-label="Skill level in percent"><div><b style="--w:60%"></b></div></div>
+        <div class="bar" data-bar="b3"><span data-edit data-key="b3">Consistency</span><input class="pct" type="number" min="0" max="100" value="85" aria-label="Skill level in percent"><div><b style="--w:85%"></b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learning">
+    <h2><i data-edit data-key="s2n">02</i><span data-edit data-key="s2t">Learning</span></h2>
+    <ul id="learn"></ul>
+    <button id="add" type="button">Add a line</button>
+  </section>
+
+  <section id="midterm">
+    <h2><i data-edit data-key="s3n">03</i><span data-edit data-key="s3t">Midterm Lab Tasks</span></h2>
+    <div class="grid" id="g1"></div>
+    <button class="addtask" type="button" data-sec="m">Add midterm task</button><button class="rmtask" type="button" data-sec="m">Remove last</button>
+  </section>
+
+  <section id="final">
+    <h2><i data-edit data-key="s4n">04</i><span data-edit data-key="s4t">Final Lab Tasks</span></h2>
+    <div class="grid" id="g2"></div>
+    <button class="addtask" type="button" data-sec="f">Add final task</button><button class="rmtask" type="button" data-sec="f">Remove last</button>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2><i data-edit data-key="s5n">05</i><span data-edit data-key="s5t">Contact Me</span></h2>
+    <div class="box">
+      <p><b data-edit data-key="c-l1">Email</b> <span data-edit data-key="c-email">markadrianmislang@gmail.com</span></p>
+      <p><b data-edit data-key="c-l2">GitHub</b> <span data-edit data-link data-key="c-gh">https://github.com/markadrianmislang-dev</span></p>
+      <p><b data-edit data-key="c-l3">Other</b> <span data-edit data-key="c-other">Mark Adrian/Naru#9514</span></p>
+    </div>
+  </section>
+</main>
+<footer><span data-edit data-key="foot">© 2026 Mark Adrian D. Mislang.</span></footer>
+</template>
+<div data-piece id="app"></div>
+<script data-piece src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script data-piece type="application/json" id="data">{"v":1}</script>
+<script data-piece id="app-js">
+// ---------- Page logic: editing, saving to the site, task cards, music ----------
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var body=document.body;
+  var PREFIX='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n';
+  var SUFFIX='\n</body></html>';
+  var has=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
+
+  // Saved edits live in the page itself (the #data block) and are applied over the defaults below.
+  var D={};try{D=JSON.parse($('#data').textContent)||{}}catch(e){D={}}
+  var T=D.texts||{},BARS=D.bars||{},CNT=D.counts||{};
+  var LEARN=Array.isArray(D.learn)?D.learn:['Learning Java arrays and loops.','Practicing every day, one lab at a time.','Building my GitHub portfolio.'];
+  var dirty=false,saving=false,canWrite=false,art=null;
+
+  $('#app').appendChild($('#tpl').content.cloneNode(true));
+  var msg=$('#msg');
+  function editing(){return body.classList.contains('editing')}
+
+  // ----- text helpers -----
+  function read(el){
+    if(el.hasAttribute('data-multi'))return (el.innerText||el.textContent).replace(/\u00a0/g,' ').replace(/\n+$/,'');
+    return el.textContent.replace(/\u00a0/g,' ');
+  }
+  function linkify(el,txt){
+    var re=/https?:\/\/[^\s<>"]+/g,last=0,m;
+    while((m=re.exec(txt))){
+      if(m.index>last)el.appendChild(document.createTextNode(txt.slice(last,m.index)));
+      var a=document.createElement('a');a.href=m[0];a.textContent=m[0];a.target='_blank';a.rel='noopener';
+      el.appendChild(a);last=m.index+m[0].length;
+    }
+    if(last<txt.length)el.appendChild(document.createTextNode(txt.slice(last)));
+  }
+  function fill(el,txt){
+    el.textContent='';
+    if(el.hasAttribute('data-link')&&!editing())linkify(el,txt);else el.textContent=txt;
+  }
+  function setCE(el,on){
+    if(!on){el.removeAttribute('contenteditable');return}
+    try{el.contentEditable='plaintext-only'}catch(e){el.contentEditable='true'}
+  }
+  function syncT(){$$('[data-edit]').forEach(function(el){T[el.getAttribute('data-key')]=read(el)})}
+  function markDirty(){if(!dirty){dirty=true;updateBtns()}}
+  function updateBtns(){
+    $('#save').disabled=!dirty||saving;
+    $('#discard').hidden=!(canWrite&&dirty);
+  }
+
+  // Apply saved text over the default text of the fixed parts of the page
+  $$('[data-edit]').forEach(function(el){
+    var k=el.getAttribute('data-key'),saved=has(T,k);
+    if(el.hasAttribute('data-link'))fill(el,saved?T[k]:el.textContent);
+    else if(saved)el.textContent=T[k];
+  });
+
+  // ----- skill bars -----
+  $$('.bar').forEach(function(bar){
+    var key=bar.getAttribute('data-bar'),b=$('b',bar),inp=$('.pct',bar);
+    var v=has(BARS,key)?+BARS[key]:+inp.value;
+    v=Math.max(0,Math.min(100,isNaN(v)?0:v));
+    inp.value=v;b.style.setProperty('--w',v+'%');
+    inp.addEventListener('input',function(){b.style.setProperty('--w',Math.max(0,Math.min(100,+inp.value||0))+'%')});
+  });
+
+  // ----- ticker: repeat the saved phrase until the strip is wider than the screen -----
+  var tk=$('#tk'),TICK='NEW CODER \u25c6 FUTURE #1 \u25c6';
+  function putTick(unit,count){
+    tk.textContent='';
+    for(var i=0;i<count;i++){
+      var s=document.createElement('span');s.textContent=unit;
+      if(i===0){s.setAttribute('data-edit','');s.setAttribute('data-key','tick')}
+      tk.appendChild(s);tk.appendChild(document.createTextNode(' '));
+    }
+  }
+  function buildTick(){
+    if(editing())return;
+    var first=tk.firstChild,unit=(first&&first.nodeType===1)?first.textContent:(has(T,'tick')?T.tick:TICK);
+    putTick(unit,2);
+    var w=tk.scrollWidth/2,need=2;
+    if(w>20)need=Math.min(120,2*Math.ceil(Math.max(window.innerWidth,1280)*1.5/w));
+    putTick(unit,need);
+    tk.style.animationDuration=Math.max(14,Math.round((w*need/2)/40))+'s';
+  }
+  buildTick();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(buildTick);
+
+  // ----- learning list -----
+  function draw(){
+    var ul=$('#learn');ul.textContent='';
+    LEARN.forEach(function(t,i){
+      var li=document.createElement('li'),s=document.createElement('span'),x=document.createElement('button');
+      s.setAttribute('data-ln','');s.textContent=t;if(editing())setCE(s,true);
+      s.addEventListener('input',function(){LEARN[i]=s.textContent.replace(/\u00a0/g,' ')});
+      x.type='button';x.className='x';x.textContent='Delete';x.setAttribute('aria-label','Delete line '+(i+1));
+      x.onclick=function(){LEARN.splice(i,1);markDirty();draw()};
+      li.appendChild(s);li.appendChild(x);ul.appendChild(li);
+    });
+  }
+  draw();
+  $('#add').onclick=function(){LEARN.push('New learning line');markDirty();draw()};
+
+  // ----- lab task cards: m = midterm, f = final -----
+  var USER='https://github.com/markadrianmislang-dev';
+  var REPO='https://github.com/markadrianmislang-dev/Landing-page/blob/main/Midterm%20Lab%20Task/Midterm%20Lab%20Task%201/';
+  var SRC='https://github.com/markadrianmislang-dev/Landing-page/tree/main/Midterm%20Lab%20Task/Midterm%20Lab%20Task%201';
+  var HASDOC={m1:1,m2:1,m3:1,m4:1}; // these cards get the View source code + View Documentation buttons (popups live in the docs-js block)
+  var CFG={m:['#g1','Midterm Lab Task'],f:['#g2','Final Lab Task']};
+  var CARD={
+    m1:{t:'Midterm Lab Task 1 - Multi-Dimensional Arrays: Matrix Operations',s:'Status: Completed',
+      d:'A practical Java programming exercise focusing on 2D array manipulation, matrix arithmetic computations for row, column, and diagonal sums, and iterative control structures for formatted data display and continuous user input.',
+      l:'User: '+USER+'\nRepo: '+REPO+'Matrix.java'},
+    m2:{t:'Midterm Lab Task 2 - 3D Arrays: Student Grade Management System',s:'Status: Completed',
+      d:'A Java programming exercise focusing on three-dimensional array implementation, nested loop traversal for multi-layered data storage, and automated average computations across multiple student sections and subjects.',
+      l:'User: '+USER+'\nRepo: '+REPO+'StudentGradeSystem'},
+    m3:{t:'Midterm Lab Task 3 - Java Methods: Modular Grading System',s:'Status: Completed',
+      d:'A Java programming exercise focusing on modular design using void and value-returning methods, multi-parameter handling, and conditional logic to process student details, compute grade averages, and output pass/fail remarks with letter or numeric equivalents.',
+      l:'User: '+USER+'\nRepo: '+REPO+'ModularGradingSystem'},
+    m4:{t:'Midterm Lab Task 4 - Recursion & Exception Handling: Range Summation',s:'Status: Completed',
+      d:'A Java programming exercise focusing on recursion and structured exception handling, using a recursive method to sum the integers between two user-entered bounds, with try-catch-finally validation for invalid input and reversed ranges.',
+      l:'User: '+USER+'\nRepo: '+REPO+'RecursionProgram'},
+    f1:{t:'Final Lab Task 1',s:'Status: Unknown',d:'',l:'User: '+USER},
+    f2:{t:'Final Lab Task 2',s:'Status: Unknown',d:'',l:'User: '+USER},
+    f3:{t:'Final Lab Task 3 -',s:'Status: Unknown',d:'',l:'User: '+USER}
+  };
+  function dflt(p,i,f){
+    var c=CARD[p+i];if(c)return c[f];
+    return {t:CFG[p][1]+' '+i+' Title',s:'Status: placeholder',d:'Describe what this lab task does and what you learned.',l:'Link: github.com/YOUR-USERNAME/YOUR-REPO'}[f];
+  }
+  function count(p){var c=parseInt(CNT[p],10);return c>0?c:(p==='m'?4:3)}
+  function field(tag,cls,key,txt,flags){
+    var e=document.createElement(tag);
+    if(cls)e.className=cls;
+    e.setAttribute('data-edit','');e.setAttribute('data-key',key);
+    if(flags.indexOf('m')>-1)e.setAttribute('data-multi','');
+    if(flags.indexOf('l')>-1)e.setAttribute('data-link','');
+    fill(e,txt);if(editing())setCE(e,true);
+    return e;
+  }
+  function render(p){
+    var g=$(CFG[p][0]),n=count(p);g.textContent='';
+    for(var i=1;i<=n;i++){
+      var k=p+i,art=document.createElement('article');art.className='card';
+      var v=function(f){return has(T,k+f)?T[k+f]:dflt(p,i,f)};
+      art.appendChild(field('h3','',k+'t',v('t'),''));
+      art.appendChild(field('div','st',k+'s',v('s'),''));
+      art.appendChild(field('p','',k+'d',v('d'),'m'));
+      art.appendChild(field('p','',k+'l',v('l'),'ml'));
+      if(has(HASDOC,k)){
+        var sb=document.createElement('button');sb.type='button';sb.className='btn';sb.setAttribute('data-src',k);sb.textContent='View source code';art.appendChild(sb);
+        var db=document.createElement('button');db.type='button';db.className='btn';db.setAttribute('data-doc',k);db.textContent='View Documentation >';art.appendChild(db);
+      }
+      g.appendChild(art);
+    }
+  }
+  render('m');render('f');
+  $$('.addtask').forEach(function(b){
+    b.onclick=function(){var p=b.getAttribute('data-sec');syncT();CNT[p]=count(p)+1;render(p);markDirty()};
+  });
+  $$('.rmtask').forEach(function(b){
+    b.onclick=function(){
+      var p=b.getAttribute('data-sec'),n=count(p);
+      if(n<=1)return;
+      if(!b.armed){b.armed=true;b.textContent='Click again to remove';setTimeout(function(){b.armed=false;b.textContent='Remove last'},3000);return}
+      b.armed=false;b.textContent='Remove last';
+      syncT();['t','s','d','l'].forEach(function(x){delete T[p+n+x]});
+      CNT[p]=n-1;render(p);markDirty();
+    };
+  });
+
+  // 3D tilt on cards
+  if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    $$('.grid').forEach(function(g){
+      g.addEventListener('pointermove',function(e){
+        if(editing())return;
+        var c=e.target.closest('.card');if(!c)return;var r=c.getBoundingClientRect();
+        c.style.transform='perspective(700px) rotateY('+(((e.clientX-r.left)/r.width-.5)*12)+'deg) rotateX('+(-((e.clientY-r.top)/r.height-.5)*12)+'deg) translateY(-6px)';
+      });
+      g.addEventListener('pointerout',function(e){var c=e.target.closest('.card');if(c)c.style.transform=''});
+    });
+  }
+  window.addEventListener('pointermove',function(e){body.style.setProperty('--mx',e.clientX+'px');body.style.setProperty('--my',e.clientY+'px')});
+
+  // ----- edit mode -----
+  function setEdit(on){
+    if(on===editing())return;
+    body.classList.toggle('editing',on);
+    $$('[data-edit]').forEach(function(el){
+      if(el.hasAttribute('data-link')){var t=read(el);fill(el,t)}
+      setCE(el,on);
+    });
+    $$('#learn span').forEach(function(s){setCE(s,on)});
+    var eb=$('#edit');eb.textContent=on?'Done editing':'Edit';eb.setAttribute('aria-pressed',on?'true':'false');
+    $('.tick').setAttribute('aria-hidden',on?'false':'true');
+    if(!on)buildTick();
+    msg.textContent=on?'Click any text to change it, then press Save.':'';
+  }
+  $('#edit').onclick=function(){setEdit(!editing())};
+  $('#discard').onclick=function(){location.reload()};
+
+  document.addEventListener('input',function(e){
+    if(!editing())return;
+    var t=e.target;if(!t||t.id==='vol')return;
+    if(t.getAttribute&&t.getAttribute('data-key')==='tick'){
+      $$('#tk span').slice(1).forEach(function(s){s.textContent=t.textContent});
+    }
+    markDirty();
+  });
+  document.addEventListener('keydown',function(e){
+    if(!editing()||e.key!=='Enter')return;
+    var el=e.target.closest&&e.target.closest('[data-edit],[data-ln]');
+    if(el&&!el.hasAttribute('data-multi'))e.preventDefault();
+  });
+  document.addEventListener('click',function(e){
+    if(!editing())return;
+    var a=e.target.closest&&e.target.closest('a[data-edit]');
+    if(a)e.preventDefault();
+  },true);
+
+  // ----- save: the whole page is republished with the edits inside it -----
+  function collect(){
+    var texts={},bars={};
+    $$('[data-edit]').forEach(function(el){texts[el.getAttribute('data-key')]=read(el)});
+    $$('.bar').forEach(function(bar){bars[bar.getAttribute('data-bar')]=Math.max(0,Math.min(100,+$('.pct',bar).value||0))});
+    return {v:1,texts:texts,bars:bars,learn:LEARN.slice(),counts:{m:$$('#g1 .card').length,f:$$('#g2 .card').length}};
+  }
+  function buildDoc(d){
+    var out=[];
+    $$('[data-piece]').forEach(function(el){
+      if(el.id==='app')out.push('<div data-piece id="app"></div>');
+      else if(el.id==='gate'){var g=el.cloneNode(true);g.removeAttribute('class');g.removeAttribute('style');out.push(g.outerHTML)}
+      else if(el.id==='data')out.push('<script data-piece type="application/json" id="data">'+JSON.stringify(d).replace(/</g,'\\u003c')+'<\/script>');
+      else out.push(el.outerHTML);
+    });
+    return PREFIX+out.join('\n')+SUFFIX;
+  }
+  $('#save').onclick=function(){
+    if(!art||saving||!dirty)return;
+    var doc;
+    try{doc=buildDoc(collect())}catch(e){msg.textContent='Could not prepare the page for saving.';return}
+    saving=true;updateBtns();msg.textContent='Saving\u2026';
+    try{sessionStorage.setItem('bl:saved','1')}catch(e){}
+    art.publish(doc).then(function(){msg.textContent='Saved. Reloading\u2026'}).catch(function(err){
+      try{sessionStorage.removeItem('bl:saved')}catch(e){}
+      saving=false;updateBtns();
+      var c=err&&err.code;
+      msg.textContent=c==='conflict'?'A newer version was saved. Reloading\u2026'
+        :(c==='not_writer'||c==='not_granted'||c==='consent_required')?'You can view this page but not save changes.'
+        :c==='too_large'?'The page is too large to save.'
+        :c==='rate_limited'?'Saving too fast. Wait a moment and try again.'
+        :'Could not save. Try again.';
+    });
+  };
+  try{if(sessionStorage.getItem('bl:saved')){sessionStorage.removeItem('bl:saved');msg.textContent='Saved.';setTimeout(function(){if(msg.textContent==='Saved.')msg.textContent=''},4000)}}catch(e){}
+
+  // Edit and Save only appear for people who can publish this page (the owner and editors)
+  if(window.claude&&window.claude.use){
+    Promise.all([window.claude.use('artifact'),window.claude.use('user')]).then(function(r){
+      art=r[0];if(!art)return;
+      var u=r[1];
+      return (u&&u.canEdit?u.canEdit():Promise.resolve(true)).then(function(ok){
+        if(!ok)return;
+        canWrite=true;$('#edit').hidden=false;$('#save').hidden=false;updateBtns();
+      });
+    }).catch(function(){});
+  }
+
+  // ----- music: loops forever; starts with Play music or ENTER, volume slider works live -----
+  // The first path is your file. The other two only help if the capital letters on GitHub differ.
+  var AUDIO_SRCS=['music/eki.mp3','music/Eki.mp3','music/EKI.mp3'];
+  var a=$('#bgm'),pb=$('#play'),vl=$('#vol');
+  var si=0,failed=false,audioErr=false,wantPlay=false,fadeT=null;
+  var reduceM=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function vnow(){var v=parseFloat(vl.value);return isNaN(v)?0.4:Math.max(0,Math.min(1,v))}
+  function plabel(){var on=!a.paused;pb.textContent=on?'Pause music':'Play music';pb.setAttribute('aria-pressed',on?'true':'false')}
+  function okMsg(){if(audioErr){audioErr=false;msg.textContent=editing()?'Click any text to change it, then press Save.':''}}
+  function loadSrc(){failed=false;a.src=AUDIO_SRCS[si];a.load()}
+  function fadeIn(){
+    clearInterval(fadeT);
+    if(reduceM){a.volume=vnow();return}
+    var s=0;a.volume=0;
+    fadeT=setInterval(function(){s++;a.volume=Math.min(1,vnow()*Math.min(s,12)/12);if(s>=12)clearInterval(fadeT)},50);
+  }
+  function tryPlay(){
+    var p=a.play();
+    if(p&&p.then)p.then(function(){okMsg();fadeIn();plabel()}).catch(function(e){
+      if(!e||e.name==='AbortError'||e.name==='NotSupportedError')return; // a bad file is handled by the error event below
+      plabel();
+      if(e.name==='NotAllowedError')return; // browser wants a tap first; the button still works
+      audioErr=true;msg.textContent='The music could not be played.';
+    });
+  }
+  function startMusic(){
+    wantPlay=true;
+    if(failed){si=0;loadSrc()}
+    tryPlay();
+  }
+  a.addEventListener('error',function(){
+    if(si<AUDIO_SRCS.length-1){si++;loadSrc();if(wantPlay)tryPlay();return}
+    failed=true;wantPlay=false;audioErr=true;
+    msg.textContent='The music could not be loaded.';plabel();
+  });
+  a.addEventListener('play',plabel);
+  a.addEventListener('pause',plabel);
+  a.loop=true;a.preload='metadata';a.volume=vnow();loadSrc();plabel();
+  vl.oninput=function(){clearInterval(fadeT);a.volume=vnow()};
+  pb.onclick=function(){
+    if(a.paused)startMusic();
+    else{wantPlay=false;a.pause();clearInterval(fadeT);plabel()}
+  };
+
+  // ----- Blue Lock gate: ENTER opens the doors, starts the music, and reveals the site -----
+  var gate=$('#gate'),enter=$('#enter'),rootEl=document.documentElement;
+  if(gate&&enter&&rootEl.classList.contains('gate-show')){
+    var gdone=false;
+    var openGate=function(){
+      if(gdone)return;gdone=true;
+      gate.classList.add('open');
+      rootEl.classList.remove('gate-on'); // page animations and scrolling start now
+      startMusic();                       // runs inside the click, so the browser allows audio
+      setTimeout(function(){rootEl.classList.remove('gate-show');gate.classList.remove('open')},reduceM?60:1500);
+    };
+    enter.addEventListener('click',openGate);
+    document.addEventListener('keydown',function(e){
+      if(gdone)return;
+      if(e.key==='Escape')openGate();
+      else if(e.key==='Tab'){e.preventDefault();enter.focus()}
+    });
+    enter.focus();
+  }else{rootEl.classList.remove('gate-on','gate-show')}
+})();
+</script>
+<template data-piece id="doc-m1">
+<p class="who">Name: Mark Adrian Mislang &nbsp;|&nbsp; Section: ITE-104</p>
+<h4>1. Introduction and Objectives</h4>
+<p>This program demonstrates how a two-dimensional array can be used in Java to store and process a set of numbers arranged in rows and columns. It creates a 3x3 matrix and asks the user to enter nine integers. Each value is checked to make sure it is within the allowed range of 0 to 9 before being stored in the matrix. After all values have been entered, the program displays the matrix in a formatted table and calculates the sum of each row, each column, and both diagonals.</p><p><strong>Objectives:</strong></p><ul><li>To apply a two-dimensional array in storing values in a 3x3 matrix.</li><li>To use nested loops to receive, access, and display matrix elements.</li><li>To validate that each entered integer is within the range of 0 to 9.</li><li>To calculate and display the row sums, column sums, and two diagonal sums.</li><li>To use a do-while loop to allow the user to run the program again.</li></ul>
+<h4>2. Problem Statement</h4>
+<p>Develop a Java program that uses a two-dimensional array to store nine user-provided integers in a 3x3 matrix. The program must accept only integer values from 0 to 9 and continue asking for a value when the entered integer is outside this range. Once the matrix is complete, display its elements in an organized table and show the sum of every row, every column, and the two diagonals. After displaying the results, ask the user whether to try again. If the user enters 'y', the program must repeat the process; otherwise, it should end.</p>
+<h4>3. Step-by-Step Algorithm</h4>
+<ol><li>Start the program and import the Scanner class to receive input from the user.</li><li>Create a Scanner object, a 3x3 integer array named <code>nums</code>, and a character variable named <code>again</code>.</li><li>Begin a do-while loop so the matrix operation can be repeated when requested.</li><li>Use two nested for loops to move through the three rows and three columns of the matrix.</li><li>For each position, ask the user to enter an integer. Use a do-while validation loop to keep asking while the integer is less than 0 or greater than 9.</li><li>Store each valid integer in its corresponding position in the 3x3 array.</li><li>After all nine values are stored, display a heading and prepare an array to keep the three column totals. Set both diagonal totals to zero.</li><li>Use nested loops to display each matrix element. During the same process, add each value to its row total and its column total.</li><li>After each row is displayed, print its row sum. Also add the appropriate elements to the first and second diagonal totals.</li><li>After processing the matrix, display the three column sums and the two diagonal sums.</li><li>Ask the user to enter 'y' or 'n' at the Try Again prompt. Convert the response to lowercase before checking it.</li><li>Repeat the program if the response is 'y'. If the response is 'n', leave the loop, close the Scanner, and end the program.</li></ol><p class="note">Note: The current source code validates the numeric range after reading an integer. It does not include a separate check for non-integer text input.</p>
+<h4>4. Java Source Code</h4>
+<pre class="code" data-code="m1" tabindex="0"></pre>
+<h4>5. Program Output</h4>
+<p>The sample run below uses the following nine values, entered in row order: <strong>1, 2, 5, 7, 8, 9, 1, 5, 2</strong>.</p><pre tabindex="0">Input 9 elements:
+1
+2
+5
+7
+8
+9
+1
+5
+2
+
+Display Here are the Numbers and the required outputs:
+==============================================
+                            Row Sum
+    1    2    5              8
+    7    8    9             24
+    1    5    2              8
+
+Column sum:     9   15   16
+==============================================
+Diagonal sum 1: 11
+Diagonal sum 2: 14
+
+Try Again [y|n]:</pre>
+<h4>6. Explanation</h4>
+<p>The program uses the Scanner class to read the nine integers entered by the user. The values are stored in the <code>nums</code> two-dimensional array, which has three rows and three columns. The nested for loops access each position in the array, while the inner do-while loop checks that each entered integer is between 0 and 9. If a value is outside the range, an error message appears and the program asks for another value.</p><p>When the matrix is complete, another set of nested loops prints the values in table form. The variable <code>rowSum</code> adds the values in the current row, while the <code>colSum</code> array stores the total for each column. The variable <code>diag1</code> adds the top-left to bottom-right diagonal, and <code>diag2</code> adds the top-right to bottom-left diagonal. Finally, the program prints all calculated totals and uses a do-while loop to ask whether the user wants to try again.</p><p>For the sample input, the row sums are <strong>8, 24, and 8</strong>; the column sums are <strong>9, 15, and 16</strong>; and the diagonal sums are <strong>11</strong> and <strong>14</strong>.</p>
+<h4>7. Reflection</h4>
+<p>Through this activity, I learned how a two-dimensional array can organize numbers into rows and columns and how nested loops make it easier to process each element of a matrix. I also understood how input validation helps prevent values outside the required range from being stored. Calculating the row, column, and diagonal sums helped me practice using array indexes and updating variables inside loops. Overall, this activity improved my understanding of arrays, loops, and basic input handling in Java, as well as how these concepts can work together to solve a problem.</p>
+</template>
+<template data-piece id="doc-m2">
+<p class="who">Name: Mark Adrian Mislang &nbsp;|&nbsp; Section: ITE-104</p>
+<h4>1. Introduction and Objectives</h4>
+<p>This Java program is designed to record and display the grades of students from two sections. It uses a three-dimensional integer array to organize the grades by section, student, and subject. For each of the two sections, the program accepts grades from three students in three subjects: Java, Database, and Networking. It then displays each student's subject grades, calculates the student's average, and computes the overall average for each section.</p><p><strong>Objectives:</strong></p><ul><li>To use a three-dimensional array to store grades for multiple sections, students, and subjects.</li><li>To apply nested for loops when entering and displaying student grades.</li><li>To calculate each student's average from three subject grades.</li><li>To calculate and display the average grade for each section.</li><li>To practice using Scanner for keyboard input and printf for formatted decimal output.</li></ul>
+<h4>2. Problem Statement</h4>
+<p>Create a Java program that manages the grades of students in two sections, with three students in each section and three subjects for every student: Java, Database, and Networking. The program must store the entered grades in a three-dimensional array. After collecting the grades, it must display each student's grades by subject, calculate and display each student's average, and calculate the overall average for each section. Student and section averages must be displayed to two decimal places.</p>
+<h4>3. Step-by-Step Algorithm</h4>
+<ol><li>Import the Scanner class and create a Scanner object to read values entered through the keyboard.</li><li>Declare a String array named <code>subj</code> containing the subject names: Java, Database, and Networking.</li><li>Declare a three-dimensional integer array named <code>grades</code> with dimensions [2][3][3], representing two sections, three students per section, and three subjects per student.</li><li>Display the title of the Student Grade Management System.</li><li>Use an outer for loop to visit each of the two sections and display the current section number.</li><li>Inside the section loop, use another for loop to visit the three students. For each student, use an inner for loop to ask for and store the grade for each subject in the grades array.</li><li>After all grades have been entered, loop through the two sections again and display the grades for each student.</li><li>For each student, initialize a sum variable to zero. Add the three subject grades to this sum and display each subject grade.</li><li>Calculate the student's average by dividing the sum of the three grades by 3.0. Display the average using two decimal places.</li><li>Add each student's average to the section total.</li><li>After processing the three students in a section, calculate the section average by dividing the section total by 3.0. Display it to two decimal places.</li><li>After both sections have been processed, print the grade computation completion message and close the Scanner.</li></ol>
+<h4>4. Java Source Code</h4>
+<pre class="code" data-code="m2" tabindex="0"></pre>
+<h4>5. Program Output</h4>
+<p>The sample run below shows the program title and the grade-entry prompts with sample values being entered for Section 1.</p><pre tabindex="0">STUDENT GRADE MANAGEMENT SYSTEM
+=================================
+
+Enter grades for Section 1
+
+Student 1
+Enter Java grade: 90
+Enter Database grade: 95
+Enter Networking grade: 92
+
+Student 2
+Enter Java grade: 98
+Enter Database grade: 87
+Enter Networking grade: 54
+
+Student 3
+Enter Java grade: 87
+Enter Database grade: 86
+Enter Networking grade: 90
+
+Enter grades for Section 2
+...</pre><p class="note">Note: The supplied output screenshot captures the input portion of the run. The final printed grade report and calculated averages are not visible in it, so no additional output values have been added to this documentation.</p>
+<h4>6. Explanation</h4>
+<p>The program begins by creating a Scanner object so the user can enter grades. The subject names are stored in a String array, while the grades are stored in the three-dimensional array <code>grades[2][3][3]</code>. The first index identifies the section, the second identifies the student, and the third identifies the subject. Nested for loops allow the program to move through these positions and collect each grade.</p><p>After input is complete, the program traverses the array again to display each student's grades. For every student, it initializes an integer sum, adds the three subject grades, and divides the result by 3.0 to calculate the student's average. The average is printed with <code>System.out.printf</code> using the <code>%.2f</code> format so that two digits appear after the decimal point.</p><p>The program also maintains a section total. Each student's average is added to this total, and after all three students in the section have been processed, the total is divided by 3.0 to calculate the section average. This process is repeated for the second section. Finally, the program displays a completion message and closes the Scanner.</p>
+<h4>7. Reflection</h4>
+<p>Through this activity, I learned how a three-dimensional array can organize related information using multiple levels: sections, students, and subjects. I also practiced using nested for loops to collect and display data in an organized way. Calculating individual student averages and section averages helped me understand how to process stored values and use variables to keep running totals. This activity improved my understanding of arrays, loops, user input, and formatted output in Java.</p>
+</template>
+<template data-piece id="doc-m3">
+<p class="who">Name: Mark Adrian Mislang &nbsp;|&nbsp; Section: ITE-104</p>
+<h4>1. Introduction and Objectives</h4>
+<p>The Modular Grading System is a Java console-based program designed to process a student's academic information and calculate the average of three grades. It uses separate methods to handle grade computation, student information display, grade equivalency, and remarks. The program allows the user to choose whether the computed average will be displayed as a letter grade or a numeric grade, making the program organized and easier to maintain.</p><p><strong>Objectives:</strong></p><ol><li>To accept and display a student's basic information, including student number, name, course, and year level.</li><li>To accept three grade inputs and calculate their average using a separate method.</li><li>To convert the computed average into either a letter grade or a numeric grade based on the user's selection.</li><li>To determine and display whether the student passed or failed.</li><li>To apply modular programming by dividing the program into reusable methods.</li></ol>
+<h4>2. Problem Statement</h4>
+<p>The program must provide a simple way to evaluate a student's performance using three grade entries. It should collect the student's identifying and academic information, calculate the average of the three grades, and present the result in a grading format selected by the user. The system must support both letter grade and numeric grade equivalents, apply the grading thresholds defined in the program, and display a passing or failing remark based on the computed average. The program should use separate methods so that each task is handled clearly and independently.</p>
+<h4>3. Step-by-Step Algorithm</h4>
+<ol><li><strong>Start the program.</strong> Import the Scanner class to read user input.</li><li><strong>Define the methods.</strong> Create methods for computing the average, displaying student information, converting the average to a grade equivalent, determining remarks, and displaying the final result.</li><li><strong>Collect student information.</strong> Ask the user to enter the student number, student name, course, and year level, then display the entered information.</li><li><strong>Input the grades.</strong> Ask the user to enter Grade 1, Grade 2, and Grade 3, and store each value as a double.</li><li><strong>Select the grading format.</strong> Ask whether the result should be shown as a Letter Grade (L) or Numeric Grade (N).</li><li><strong>Calculate the average.</strong> Call <code>getAverage()</code> to add the three grades and divide the total by 3.</li><li><strong>Determine the grade equivalent.</strong> Call <code>getEquiv()</code>. For letter grades, use A (90 and above), B (83&ndash;89.99), C (75&ndash;82.99), D (60&ndash;74.99), and F (below 60). For numeric grades, apply the thresholds programmed in the switch statement.</li><li><strong>Determine the remarks.</strong> Call <code>getRemarks()</code> to display &ldquo;Passed&rdquo; when the average is 60 or higher; otherwise, display &ldquo;Failed.&rdquo;</li><li><strong>Display the result.</strong> Show the computed average, selected grade equivalent, and remarks.</li><li><strong>End the program.</strong> Close the Scanner resource and terminate execution.</li></ol>
+<h4>4. Java Source Code</h4>
+<pre class="code" data-code="m3" tabindex="0"></pre><p class="note">The package declaration is omitted because its full text is not clearly visible in the submitted screenshot; the class and program logic are retained.</p>
+<h4>5. Program Output</h4>
+<p><strong>Sample Run 1 &mdash; Letter Grade (L)</strong></p><pre tabindex="0">------------------------------------------
+Student Number : 10689
+Student Name : Mark Adrian
+Course : BSIT
+Year Level : 1st Year
+
+--- Student Information ---
+Student Number        10689
+Student Name          Mark Adrian
+Course                BSIT
+Year Level            1st Year
+
+Enter Grades:
+Grade 1 : 98
+Grade 2 : 96
+Grade 3 : 90
+
+Display Letter Grade or Numeric Grade[L/N]?L
+------------------------------------------
+Average is            94.67
+Letter Grade is       A
+Remarks               Passed</pre><p><strong>Sample Run 2 &mdash; Numeric Grade (N)</strong></p><pre tabindex="0">------------------------------------------
+Student Number : 107891
+Student Name : Cedy
+Course : BSIT
+Year Level : 1st year
+
+--- Student Information ---
+Student Number        107891
+Student Name          Cedy
+Course                BSIT
+Year Level            1st year
+
+Enter Grades:
+Grade 1 : 98
+Grade 2 : 62
+Grade 3 : 69
+
+Display Letter Grade or Numeric Grade[L/N]?N
+------------------------------------------
+Average is            76.33
+Numeric Grade is      2.00
+Remarks               Passed</pre><p>The two submitted output examples demonstrate the program's two grading display options. The first sample calculates an average of 94.67 and displays letter grade A. The second calculates an average of 76.33 and displays numeric grade 2.00. Both results are marked Passed because their averages are at least 60.</p>
+<h4>6. Explanation</h4>
+<p>The program follows a modular structure by separating its tasks into methods. The <code>getAverage()</code> method receives three grade values and returns their arithmetic mean. The <code>studInfo()</code> method organizes and prints the student's personal and academic details. The <code>getEquiv()</code> method uses a switch statement and conditional checks to convert the average into the requested grading format. It accepts both uppercase and lowercase choices for L and N.</p><p>The <code>getRemarks()</code> method checks whether the average is at least 60 and returns either &ldquo;Passed&rdquo; or &ldquo;Failed.&rdquo; Finally, <code>displayResult()</code> presents the average, the selected grade equivalent, and the remarks. The <code>main()</code> method coordinates the entire process by collecting inputs, calling the other methods, and displaying the result. Using separate methods makes the code easier to read, test, understand, and modify.</p><p class="note">Note: The numeric grade thresholds and the passing cutoff described here follow the submitted source code. The program does not validate whether entered grades are within a particular range.</p>
+<h4>7. Reflection</h4>
+<p>Creating this Modular Grading System helped me understand the importance of methods in Java programming. I learned that a program becomes more organized when each method is assigned a specific responsibility, such as calculating an average, checking a condition, or displaying information. I also gained a better understanding of parameters, return values, conditional statements, and switch statements. One part that required careful attention was applying the correct grade-equivalency conditions and making sure the selected output format matched the user's choice. Through this activity, I realized that modular programming makes a program easier to understand, debug, and improve. In future activities, I can enhance this program by adding input validation and allowing users to process more than one student's record.</p>
+</template>
+<template data-piece id="doc-m4">
+<p class="who">Mislang, Mark Adrian &nbsp;|&nbsp; ITE-104</p>
+<h4>1. Introduction and Objectives</h4>
+<p>This program implements a Range Summation application in Java using recursion and structured exception handling to calculate the sum of integers between two user-specified bounds. Built around the <code>RecursionProgram</code> class and the recursive <code>addRangeOfNumbers</code> method, the program collects integer inputs via Scanner, validates input constraints using try-catch-finally blocks, prevents invalid ranges or infinite recursion with <code>IllegalArgumentException</code> and <code>InputMismatchException</code>, and outputs the computed sum to the console.</p>
+<h4>2. Problem Statement</h4>
+<p>The program must compute the total sum of all whole numbers from a starting integer to an ending integer provided by the user. Using a recursive method rather than iterative loops, the application must accept two-digit whole numbers ranging from -99 to 99, verify that the starting number is less than or equal to the ending number to prevent infinite recursion, handle non-integer or out-of-range inputs gracefully with clear error messages, and properly close system input resources upon completion.</p>
+<h4>3. Step-by-Step Algorithm</h4>
+<ol><li>Start the program inside package <code>com.mycompany.recursionprogram</code> and import <code>java.util.InputMismatchException</code> and <code>java.util.Scanner</code>.</li><li><strong>Define Recursive Method</strong> (<code>addRangeOfNumbers(int start, int end)</code>):<ul><li>Check the base case: if <code>start == end</code>, return <code>start</code> to terminate recursion.</li><li>Execute the recursive step: return <code>start + addRangeOfNumbers(start + 1, end)</code> to add the current number and advance toward <code>end</code>.</li></ul></li><li><strong>Initialize Input Resource:</strong><ul><li>Instantiate a Scanner object named <code>input</code> in the main method to read standard console input.</li></ul></li><li><strong>Read and Validate User Inputs</strong> (inside the try block):<ul><li>Prompt the user with &quot;Enter Start Number : &quot; and store the integer in <code>start</code> via <code>input.nextInt()</code>.</li><li>Prompt the user with &quot;Enter Ending Number: &quot; and store the integer in <code>end</code> via <code>input.nextInt()</code>.</li><li>Check digit bounds: if <code>start &lt; -99 || start &gt; 99 || end &lt; -99 || end &gt; 99</code>, throw an <code>IllegalArgumentException</code> stating &quot;Only up to 2-digit numbers are allowed!&quot;.</li><li>Check range order: if <code>start &gt; end</code>, throw an <code>IllegalArgumentException</code> stating &quot;Start number must be less than or equal to Ending number!&quot; to prevent infinite recursion.</li></ul></li><li><strong>Compute and Display Summation:</strong><ul><li>Call <code>addRangeOfNumbers(start, end)</code> and store the returned value in <code>sum</code>.</li><li>Print the formatted result: &quot;The sum of the numbers between &quot; + start + &quot; and &quot; + end + &quot; is: &quot; + sum.</li></ul></li><li><strong>Handle Exceptions and Clean Up:</strong><ul><li>Catch <code>InputMismatchException</code> and display &quot;Error: Please enter valid whole numbers only.&quot;.</li><li>Catch <code>IllegalArgumentException</code> and display &quot;Error: &quot; + <code>e.getMessage()</code>.</li><li>Catch general <code>Exception</code> as a fallback and display &quot;Error: Something went wrong.&quot;.</li><li>Execute the <code>finally</code> block to close the Scanner resource using <code>input.close()</code> and end the program.</li></ul></li></ol>
+<h4>4. Java Source Code</h4>
+<pre class="code" data-code="m4" tabindex="0"></pre>
+<h4>5. Program Output</h4>
+<p>Sample program execution showing start number 3, ending number 5, and computed sum 12.</p><pre tabindex="0">Enter Start Number : 3
+Enter Ending Number: 5
+The sum of the numbers between 3 and 5 is: 12</pre>
+<h4>6. Explanation</h4>
+<p>The program computes the sum of a continuous integer range by breaking the problem down into smaller subproblems through the recursive <code>addRangeOfNumbers</code> method. Each recursive call adds the current <code>start</code> value to the result of <code>addRangeOfNumbers(start + 1, end)</code> until the base case (<code>start == end</code>) is reached, unwinding the call stack to produce the total sum (for example, 3 + 4 + 5 = 12). Wrapping the input and calculation logic in a try-catch-finally structure protects the application from runtime crashes caused by non-numeric input (<code>InputMismatchException</code>), numbers outside the two-digit range (<code>-99</code> to <code>99</code>), or reversed bounds (<code>start &gt; end</code>) that would otherwise trigger a <code>StackOverflowError</code>.</p>
+<h4>7. Reflection</h4>
+<p>Completing this activity helped me understand how recursion solves repetitive mathematical tasks by dividing a range into a clear base case and a recursive step. Implementing the validation checks taught me how important it is to guard recursive methods against invalid conditions, such as a starting number larger than the ending number, which would cause infinite recursive calls. Combining try-catch-finally blocks with custom <code>IllegalArgumentException</code> checks also showed me how to make Java console programs more reliable and user-friendly. Next time, I could improve the program by allowing the user to retry entering inputs in a loop when an error occurs instead of ending the program immediately.</p>
+</template>
+<script data-piece type="text/plain" id="code-m1">
+import java.util.Scanner;
+
+public class Matrix {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in); // reads user input
+        int[][] nums = new int[3][3];           // 2D array: 3 rows, 3 columns
+        char again;                             // answer for Try Again
+        do {
+            System.out.println("Input 9 elements:");
+            for (int i = 0; i < 3; i++) {
+                for (int j = 0; j < 3; j++) {
+                    int value;
+                    do { // keep asking until the value is 0-9
+                        value = input.nextInt();
+                        if (value < 0 || value > 9) System.out.println("Invalid! Enter a number from 0 to 9:");
+                    } while (value < 0 || value > 9);
+                    nums[i][j] = value; // store valid value
+                }
+            }
+            System.out.println("\nDisplay Here are the Numbers and the required outputs:\n==============================================");
+            System.out.printf("%35s%n", "Row Sum");
+            int[] colSum = new int[3]; // column totals
+            int diag1 = 0, diag2 = 0;  // diagonal totals
+            for (int i = 0; i < 3; i++) {
+                int rowSum = 0; // resets for every row
+                for (int j = 0; j < 3; j++) {
+                    System.out.printf("%5d", nums[i][j]); // table format
+                    rowSum += nums[i][j];
+                    colSum[j] += nums[i][j];
+                }
+                System.out.printf("%15d%n", rowSum);
+                diag1 += nums[i][i]; diag2 += nums[i][2 - i]; // both diagonals
+            }
+            System.out.print("\nColumn sum: ");
+            for (int j = 0; j < 3; j++) System.out.printf("%5d", colSum[j]);
+            System.out.println("\n==============================================");
+            System.out.println("Diagonal sum 1: " + diag1);
+            System.out.println("Diagonal sum 2: " + diag2);
+            System.out.print("\nTry Again [y|n]: ");
+            again = input.next().toLowerCase().charAt(0);
+            System.out.println();
+        } while (again == 'y'); // repeat if y, stop if n
+        input.close();
+    }
+}
+</script>
+<script data-piece type="text/plain" id="code-m2">
+import java.util.Scanner;
+
+public class StudentGradeManagement {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Declare subject names
+        String[] subj = {
+            "Java",
+            "Database",
+            "Networking"
+        };
+
+        // Declare a 3D array for grades
+        // 2 Sections, 3 Students, 3 Subjects
+        int[][][] grades = new int[2][3][3];
+
+        // Input grades for each section
+        System.out.println("STUDENT GRADE MANAGEMENT SYSTEM");
+        System.out.println("=================================");
+
+        for (int i = 0; i < 2; i++) {
+
+            System.out.println("\nEnter grades for Section " + (i + 1));
+
+            for (int j = 0; j < 3; j++) {
+
+                System.out.println("\nStudent " + (j + 1));
+
+                for (int k = 0; k < 3; k++) {
+
+                    System.out.print("Enter " + subj[k] + " grade: ");
+                    grades[i][j][k] = sc.nextInt();
+
+                }
+            }
+        }
+
+        // Display student grades and averages
+        for (int i = 0; i < 2; i++) {
+
+            System.out.println("\nSECTION " + (i + 1));
+            System.out.println("-----------------------------");
+
+            double secTotal = 0;
+
+            for (int j = 0; j < 3; j++) {
+
+                System.out.println("\nStudent " + (j + 1));
+
+                int sum = 0;
+
+                // Display each subject grade
+                for (int k = 0; k < 3; k++) {
+
+                    System.out.println(
+                        subj[k] + ": " + grades[i][j][k]
+                    );
+
+                    sum += grades[i][j][k];
+
+                }
+
+                // Calculate student average
+                double avg = sum / 3.0;
+
+                System.out.printf(
+                    "Student Average: %.2f\n", avg
+                );
+
+                // Add average to section total
+                secTotal += avg;
+
+            }
+
+            // Calculate section average
+            double sectionAverage = secTotal / 3.0;
+
+            System.out.println("\n-----------------------------");
+
+            System.out.printf(
+                "Section Average: %.2f\n", sectionAverage
+            );
+
+            System.out.println("-----------------------------");
+
+        }
+
+        // End of program
+        System.out.println("\nGrade computation completed.");
+
+        sc.close();
+    }
+}
+</script>
+<script data-piece type="text/plain" id="code-m3">
+import java.util.Scanner;
+
+public class StudentGradeMan {
+
+    public static double getAverage(double grade1, double grade2, double grade3) {
+        return (grade1 + grade2 + grade3) / 3.0;
+    }
+
+    public static String getRemarks(double ave) {
+        if (ave >= 60) {
+            return "Passed";
+        } else {
+            return "Failed";
+        }
+    }
+
+    public static void studInfo(String studentNumber, String studentName,
+            String course, String yearLevel) {
+        System.out.println("\n--- Student Information ---");
+        System.out.printf("%-21s %s%n", "Student Number", studentNumber);
+        System.out.printf("%-21s %s%n", "Student Name", studentName);
+        System.out.printf("%-21s %s%n", "Course", course);
+        System.out.printf("%-21s %s%n", "Year Level", yearLevel);
+    }
+
+    public static String getEquiv(double ave, char choice) {
+        switch (choice) {
+            case 'L':
+            case 'l': {
+                if (ave >= 90) {
+                    return "A";
+                } else if (ave >= 83) {
+                    return "B";
+                } else if (ave >= 75) {
+                    return "C";
+                } else if (ave >= 60) {
+                    return "D";
+                } else {
+                    return "F";
+                }
+            }
+            case 'N':
+            case 'n': {
+                if (ave >= 96) {
+                    return "4.00";
+                } else if (ave >= 89) {
+                    return "3.50";
+                } else if (ave >= 84) {
+                    return "3.00";
+                } else if (ave >= 77) {
+                    return "2.50";
+                } else if (ave >= 70) {
+                    return "2.00";
+                } else {
+                    return "1.00";
+                }
+            }
+            default: {
+                return "No Match!!!";
+            }
+        }
+    }
+
+    public static void displayResult(double ave, char choice) {
+        System.out.println("------------------------------------------");
+        System.out.printf("%-21s %.2f%n", "Average is", ave);
+        String equiv = getEquiv(ave, choice);
+        switch (choice) {
+            case 'L':
+            case 'l':
+                System.out.printf("%-21s %s%n", "Letter Grade is", equiv);
+                break;
+            case 'N':
+            case 'n':
+                System.out.printf("%-21s %s%n", "Numeric Grade is", equiv);
+                break;
+            default:
+                System.out.println("No Match!!!");
+                break;
+        }
+        System.out.printf("%-21s %s%n", "Remarks", getRemarks(ave));
+    }
+
+    public static void main(String[] args) {
+        try (Scanner in = new Scanner(System.in)) {
+            System.out.println("------------------------------------------");
+            System.out.print("Student Number : ");
+            String studentNumber = in.nextLine();
+            System.out.print("Student Name : ");
+            String studentName = in.nextLine();
+            System.out.print("Course : ");
+            String course = in.nextLine();
+            System.out.print("Year Level : ");
+            String yearLevel = in.nextLine();
+
+            studInfo(studentNumber, studentName, course, yearLevel);
+
+            System.out.println("\nEnter Grades:");
+            System.out.print("Grade 1 : ");
+            double grade1 = in.nextDouble();
+            System.out.print("Grade 2 : ");
+            double grade2 = in.nextDouble();
+            System.out.print("Grade 3 : ");
+            double grade3 = in.nextDouble();
+
+            System.out.print("\nDisplay Letter Grade or Numeric Grade[L/N]?");
+            char choice = in.next().charAt(0);
+
+            double ave = getAverage(grade1, grade2, grade3);
+            displayResult(ave, choice);
+        }
+    }
+}
+</script>
+<script data-piece type="text/plain" id="code-m4">
+package com.mycompany.recursionprogram;
+
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class RecursionProgram {
+
+    // Recursive method to add all numbers from start to end
+    public static int addRangeOfNumbers(int start, int end) {
+        // Base case: stop when start reaches end
+        if (start == end) {
+            return start;
+        }
+
+        // Recursive call: add start, then move to start + 1
+        return start + addRangeOfNumbers(start + 1, end);
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        try {
+            System.out.print("Enter Start Number : ");
+            int start = input.nextInt();
+
+            System.out.print("Enter Ending Number: ");
+            int end = input.nextInt();
+
+            // Allow numbers up to 2 digits (-99 to 99) so 2 and 3 still work
+            if (start < -99 || start > 99 || end < -99 || end > 99) {
+                throw new IllegalArgumentException("Only up to 2-digit numbers are allowed!");
+            }
+
+            // Prevent infinite recursion if start is bigger than end
+            if (start > end) {
+                throw new IllegalArgumentException("Start number must be less than or equal to Ending number!");
+            }
+
+            int sum = addRangeOfNumbers(start, end);
+            System.out.println("The sum of the numbers between " + start + " and " + end + " is: " + sum);
+
+        } catch (InputMismatchException e) {
+            System.out.println("Error: Please enter valid whole numbers only.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Error: Something went wrong.");
+        } finally {
+            input.close();
+        }
+    }
+}
+</script>
+
+<script data-piece id="docs-js">
+// ---------- Documentation + source-code viewer (opens inside the page, so there is no 404) ----------
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var root=document.documentElement;
+  var REPO='https://github.com/markadrianmislang-dev/Landing-page/blob/main/Midterm%20Lab%20Task/Midterm%20Lab%20Task%201/';
+  var META={
+    m1:{title:'Midterm Lab Task 1 - Multi-Dimensional Arrays: Matrix Operations',file:'Matrix.java',repo:REPO+'Matrix.java',pdf:'./MATRIX.pdf'},
+    m2:{title:'Midterm Lab Task 2 - 3D Arrays: Student Grade Management System',file:'StudentGradeManagement.java',repo:REPO+'StudentGradeSystem',pdf:'./STUDENT_GRADE_MANAGEMENT.pdf'},
+    m3:{title:'Midterm Lab Task 3 - Java Methods: Modular Grading System',file:'StudentGradeMan.java',repo:REPO+'ModularGradingSystem',pdf:'./MODULAR_GRADING_SYSTEM.pdf'},
+    m4:{title:'Midterm Lab Task 4 - Recursion & Exception Handling: Range Summation',file:'RecursionProgram.java',repo:REPO+'RecursionProgram',pdf:'./Recursion%20%26%20Exception%20Handling%20-%20Range%20Summation.pdf'}
+  };
+
+  // Built here (not in the page markup) so it is never saved into the page by the Edit/Save feature.
+  var ov=document.createElement('div');
+  ov.className='vw';ov.hidden=true;
+  ov.innerHTML='<div class="vp" role="dialog" aria-modal="true" aria-labelledby="vt">'
+    +'<div class="vh"><div><div class="vk" id="vk"></div><h3 id="vt"></h3></div><button type="button" id="vx" aria-label="Close">Close</button></div>'
+    +'<div class="vb" id="vb"></div><div class="vf" id="vf"></div></div>';
+  document.body.appendChild(ov);
+  var vk=$('#vk',ov),vt=$('#vt',ov),vb=$('#vb',ov),vf=$('#vf',ov),vx=$('#vx',ov),last=null;
+
+  function codeOf(k){var s=document.getElementById('code-'+k);return s?s.textContent.replace(/^\n+|\s+$/g,''):''}
+  function link(href,label){
+    var a=document.createElement('a');a.className='btn';a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;return a;
+  }
+  function show(){ov.hidden=false;root.classList.add('vw-open');vb.scrollTop=0;vx.focus()}
+  function hide(){
+    if(ov.hidden)return;
+    ov.hidden=true;root.classList.remove('vw-open');vb.textContent='';vf.textContent='';
+    if(last&&last.focus)last.focus();
+  }
+  function copy(txt,btn){
+    function done(ok){btn.textContent=ok?'Copied!':'Copy failed. Select the code instead.';setTimeout(function(){btn.textContent='Copy Code'},2200)}
+    function fallback(){
+      var ta=document.createElement('textarea'),ok=false;
+      ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta);ta.select();try{ta.setSelectionRange(0,txt.length)}catch(e){}
+      try{ok=document.execCommand('copy')}catch(e){}
+      document.body.removeChild(ta);done(ok);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){done(true)},fallback);
+    else fallback();
+  }
+  function openDoc(k){
+    var m=META[k],t=document.getElementById('doc-'+k);if(!m||!t)return;
+    vk.textContent='Documentation';vt.textContent=m.title;
+    vb.textContent='';vb.appendChild(t.content.cloneNode(true));
+    Array.prototype.forEach.call(vb.querySelectorAll('pre[data-code]'),function(p){p.textContent=codeOf(p.getAttribute('data-code'))});
+    vf.textContent='';
+    vf.appendChild(link(m.repo,'View source on GitHub'));
+    vf.appendChild(link(m.pdf,'Open PDF copy'));
+    var s=document.createElement('small');s.textContent='The PDF link only works if the PDF is uploaded next to index.html. Everything in the PDF is shown above.';vf.appendChild(s);
+    show();
+  }
+  function openCode(k){
+    var m=META[k];if(!m)return;
+    vk.textContent='Source code \u2022 '+m.file;vt.textContent=m.title;
+    vb.textContent='';
+    var pre=document.createElement('pre');pre.className='code';pre.tabIndex=0;pre.textContent=codeOf(k);vb.appendChild(pre);
+    vf.textContent='';
+    var cb=document.createElement('button');cb.type='button';cb.className='btn fill';cb.textContent='Copy Code';
+    cb.addEventListener('click',function(){copy(codeOf(k),cb)});
+    vf.appendChild(cb);
+    vf.appendChild(link(m.repo,'View on GitHub'));
+    show();
+  }
+
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-doc],[data-src]');
+    if(b){
+      e.preventDefault();last=b;
+      if(b.hasAttribute('data-doc'))openDoc(b.getAttribute('data-doc'));else openCode(b.getAttribute('data-src'));
+      return;
+    }
+    if(e.target===ov)hide();
+  });
+  vx.addEventListener('click',hide);
+  document.addEventListener('keydown',function(e){
+    if(ov.hidden)return;
+    if(e.key==='Escape'){e.preventDefault();hide();return}
+    if(e.key==='Tab'){
+      var f=Array.prototype.slice.call(ov.querySelectorAll('button,a[href],pre[tabindex]')).filter(function(n){return n.offsetParent!==null});
+      if(!f.length)return;
+      var i=f.indexOf(document.activeElement);
+      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}
+      else if(!e.shiftKey&&(i===-1||i===f.length-1)){e.preventDefault();f[0].focus()}
+    }
+  });
+})();
+</script>
+<script data-piece id="s3d">
+// ---------- 3D spinning striker (original low-poly model built from shapes) ----------
+(function(){
+  var cv=document.getElementById('stage'),cap=document.getElementById('cap');
+  if(typeof THREE==='undefined'){cap.textContent='3D could not load. Check your internet connection.';return}
+  var R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cap.textContent='3D is not supported on this device.';return}
+  R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,50);
+  C.position.set(0,1.9,7.4);C.lookAt(0,1.4,0);
+  S.add(new THREE.AmbientLight(0x9fb4ff,.8));
+  var L=new THREE.DirectionalLight(0xffffff,1);L.position.set(3,6,5);S.add(L);
+  var B=new THREE.PointLight(0x2b6bff,1.8,20);B.position.set(-4,2,3);S.add(B);
+  function M(c){return new THREE.MeshStandardMaterial({color:c,roughness:.6,flatShading:true})}
+  var blue=M(0x2b6bff),skin=M(0xf1c9a5),dark=M(0x0b1224),hair=M(0x0a0f1c),cyan=M(0x3ee0ff),white=M(0xf4f8ff);
+  var G=new THREE.Group();S.add(G);
+  function add(geo,mat,x,y,z,rz){var m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);if(rz)m.rotation.z=rz;G.add(m);return m}
+  add(new THREE.SphereGeometry(.42,20,16),skin,0,2.75,0);
+  add(new THREE.SphereGeometry(.47,20,12,0,Math.PI*2,0,Math.PI/1.9),hair,0,2.8,-.03);
+  add(new THREE.CylinderGeometry(.5,.4,1.15,12),blue,0,1.95,0);
+  add(new THREE.BoxGeometry(.7,.1,.02),cyan,0,2.2,.46);
+  add(new THREE.CylinderGeometry(.42,.45,.5,12),dark,0,1.2,0);
+  [-1,1].forEach(function(s){
+    add(new THREE.CylinderGeometry(.17,.14,.5,10),skin,s*.2,.8,0);
+    add(new THREE.CylinderGeometry(.14,.12,.6,10),white,s*.2,.35,0);
+    add(new THREE.BoxGeometry(.3,.16,.55),cyan,s*.2,.02,.1);
+    add(new THREE.CylinderGeometry(.1,.08,.9,10),skin,s*.7,1.8,0,s*.25);
+    add(new THREE.CylinderGeometry(.14,.14,.35,10),blue,s*.64,2.25,0,s*.25);
+  });
+  var ball=add(new THREE.IcosahedronGeometry(.38,1),white,1.4,.5,.4);
+  ball.add(new THREE.Mesh(new THREE.IcosahedronGeometry(.4,1),new THREE.MeshBasicMaterial({color:0x3ee0ff,wireframe:true})));
+  var ring=new THREE.Mesh(new THREE.RingGeometry(1.7,1.85,48),new THREE.MeshBasicMaterial({color:0x3ee0ff,side:THREE.DoubleSide}));
+  ring.rotation.x=-Math.PI/2;ring.position.y=-.1;S.add(ring);
+  function fit(){var w=cv.parentElement.clientWidth,h=cv.parentElement.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+  fit();window.addEventListener('resize',fit);
+  var drag=false,lx=0,t=0,reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',function(e){if(drag){G.rotation.y+=(e.clientX-lx)*.012;lx=e.clientX}});
+  ['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){drag=false})});
+  (function loop(){
+    requestAnimationFrame(loop);t+=.016;
+    if(!drag&&!reduce)G.rotation.y+=.012;
+    ball.position.y=.5+Math.abs(Math.sin(t*2.2))*.5;ball.rotation.x+=.03;
+    ring.rotation.z-=.01;R.render(S,C);
+  })();
+})();
+</script>
+</body>
+</html>
